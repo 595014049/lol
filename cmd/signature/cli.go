@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"flag"
 	"fmt"
 
 	"github.com/urfave/cli/v2"
@@ -16,19 +17,20 @@ import (
 
 func runRpc(ctx *cli.Context, shutdown context.CancelCauseFunc) (cliapp.Lifecycle, error) {
 	fmt.Println("running grpc services...")
-	cfg := config.NewConfig(ctx)
-	grpcServerCfg := &rpc.RpcServiceConfig{
-		Hostname:  cfg.RpcServer.Host,
-		Port:      cfg.RpcServer.Port,
-		KeyName:   cfg.KeyName,
-		KeyPath:   cfg.CredentialsFile,
-		HsmEnable: cfg.HsmEnable,
+	var f = flag.String("c", "config.yml", "config path")
+	flag.Parse()
+	cfg, err := config.NewConfig(*f)
+	if err != nil {
+		log.Error("new config fail", "err", err)
+		return nil, err
 	}
+
 	db, err := leveldb.NewKeyStore(cfg.LevelDbPath)
 	if err != nil {
 		log.Error("new key store level db", "err", err)
+		return nil, err
 	}
-	return rpc.NewRpcService(db, grpcServerCfg)
+	return rpc.NewRpcService(db, cfg)
 }
 
 func NewCli() *cli.App {

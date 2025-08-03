@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	WalletService_GetSupportSignType_FullMethodName                = "/theweb3.wallet.WalletService/getSupportSignType"
+	WalletService_GetChainSignMethod_FullMethodName                = "/theweb3.wallet.WalletService/getChainSignMethod"
+	WalletService_GetChainSchema_FullMethodName                    = "/theweb3.wallet.WalletService/getChainSchema"
 	WalletService_CreateKeyPairsExportPublicKeyList_FullMethodName = "/theweb3.wallet.WalletService/createKeyPairsExportPublicKeyList"
 	WalletService_SignMessageSignature_FullMethodName              = "/theweb3.wallet.WalletService/signMessageSignature"
 	WalletService_SignBatchMessageSignature_FullMethodName         = "/theweb3.wallet.WalletService/signBatchMessageSignature"
@@ -29,7 +30,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type WalletServiceClient interface {
-	GetSupportSignType(ctx context.Context, in *SupportSignRequest, opts ...grpc.CallOption) (*SupportSignResponse, error)
+	GetChainSignMethod(ctx context.Context, in *ChainSignMethodRequest, opts ...grpc.CallOption) (*ChainSignMethodResponse, error)
+	GetChainSchema(ctx context.Context, in *ChainSchemaRequest, opts ...grpc.CallOption) (*ChainSchemaResponse, error)
 	CreateKeyPairsExportPublicKeyList(ctx context.Context, in *CreateKeyPairAndExportPublicKeyRequest, opts ...grpc.CallOption) (*CreateKeyPairAndExportPublicKeyResponse, error)
 	SignMessageSignature(ctx context.Context, in *SignMessageSignatureRequest, opts ...grpc.CallOption) (*SignMessageSignatureResponse, error)
 	SignBatchMessageSignature(ctx context.Context, in *SignBatchMessageSignatureRequest, opts ...grpc.CallOption) (*SignBatchMessageSignatureResponse, error)
@@ -43,10 +45,20 @@ func NewWalletServiceClient(cc grpc.ClientConnInterface) WalletServiceClient {
 	return &walletServiceClient{cc}
 }
 
-func (c *walletServiceClient) GetSupportSignType(ctx context.Context, in *SupportSignRequest, opts ...grpc.CallOption) (*SupportSignResponse, error) {
+func (c *walletServiceClient) GetChainSignMethod(ctx context.Context, in *ChainSignMethodRequest, opts ...grpc.CallOption) (*ChainSignMethodResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SupportSignResponse)
-	err := c.cc.Invoke(ctx, WalletService_GetSupportSignType_FullMethodName, in, out, cOpts...)
+	out := new(ChainSignMethodResponse)
+	err := c.cc.Invoke(ctx, WalletService_GetChainSignMethod_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *walletServiceClient) GetChainSchema(ctx context.Context, in *ChainSchemaRequest, opts ...grpc.CallOption) (*ChainSchemaResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChainSchemaResponse)
+	err := c.cc.Invoke(ctx, WalletService_GetChainSchema_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -87,7 +99,8 @@ func (c *walletServiceClient) SignBatchMessageSignature(ctx context.Context, in 
 // All implementations should embed UnimplementedWalletServiceServer
 // for forward compatibility.
 type WalletServiceServer interface {
-	GetSupportSignType(context.Context, *SupportSignRequest) (*SupportSignResponse, error)
+	GetChainSignMethod(context.Context, *ChainSignMethodRequest) (*ChainSignMethodResponse, error)
+	GetChainSchema(context.Context, *ChainSchemaRequest) (*ChainSchemaResponse, error)
 	CreateKeyPairsExportPublicKeyList(context.Context, *CreateKeyPairAndExportPublicKeyRequest) (*CreateKeyPairAndExportPublicKeyResponse, error)
 	SignMessageSignature(context.Context, *SignMessageSignatureRequest) (*SignMessageSignatureResponse, error)
 	SignBatchMessageSignature(context.Context, *SignBatchMessageSignatureRequest) (*SignBatchMessageSignatureResponse, error)
@@ -100,8 +113,11 @@ type WalletServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedWalletServiceServer struct{}
 
-func (UnimplementedWalletServiceServer) GetSupportSignType(context.Context, *SupportSignRequest) (*SupportSignResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetSupportSignType not implemented")
+func (UnimplementedWalletServiceServer) GetChainSignMethod(context.Context, *ChainSignMethodRequest) (*ChainSignMethodResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetChainSignMethod not implemented")
+}
+func (UnimplementedWalletServiceServer) GetChainSchema(context.Context, *ChainSchemaRequest) (*ChainSchemaResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetChainSchema not implemented")
 }
 func (UnimplementedWalletServiceServer) CreateKeyPairsExportPublicKeyList(context.Context, *CreateKeyPairAndExportPublicKeyRequest) (*CreateKeyPairAndExportPublicKeyResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateKeyPairsExportPublicKeyList not implemented")
@@ -132,20 +148,38 @@ func RegisterWalletServiceServer(s grpc.ServiceRegistrar, srv WalletServiceServe
 	s.RegisterService(&WalletService_ServiceDesc, srv)
 }
 
-func _WalletService_GetSupportSignType_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SupportSignRequest)
+func _WalletService_GetChainSignMethod_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChainSignMethodRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(WalletServiceServer).GetSupportSignType(ctx, in)
+		return srv.(WalletServiceServer).GetChainSignMethod(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: WalletService_GetSupportSignType_FullMethodName,
+		FullMethod: WalletService_GetChainSignMethod_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WalletServiceServer).GetSupportSignType(ctx, req.(*SupportSignRequest))
+		return srv.(WalletServiceServer).GetChainSignMethod(ctx, req.(*ChainSignMethodRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WalletService_GetChainSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChainSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WalletServiceServer).GetChainSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WalletService_GetChainSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WalletServiceServer).GetChainSchema(ctx, req.(*ChainSchemaRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -212,8 +246,12 @@ var WalletService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*WalletServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "getSupportSignType",
-			Handler:    _WalletService_GetSupportSignType_Handler,
+			MethodName: "getChainSignMethod",
+			Handler:    _WalletService_GetChainSignMethod_Handler,
+		},
+		{
+			MethodName: "getChainSchema",
+			Handler:    _WalletService_GetChainSchema_Handler,
 		},
 		{
 			MethodName: "createKeyPairsExportPublicKeyList",

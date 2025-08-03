@@ -3,6 +3,7 @@ package rpc
 import (
 	"context"
 	"fmt"
+	"github.com/the-web3/wallet-sign-s6/config"
 	"net"
 	"sync/atomic"
 
@@ -11,6 +12,7 @@ import (
 
 	"github.com/ethereum/go-ethereum/log"
 
+	"github.com/the-web3/wallet-sign-s6/chaindispatcher"
 	"github.com/the-web3/wallet-sign-s6/hsm"
 	"github.com/the-web3/wallet-sign-s6/leveldb"
 	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"
@@ -18,16 +20,8 @@ import (
 
 const MaxReceivedMessageSize = 1024 * 1024 * 30000
 
-type RpcServiceConfig struct {
-	Hostname  string
-	Port      int
-	KeyPath   string
-	KeyName   string
-	HsmEnable bool
-}
-
 type RpcService struct {
-	*RpcServiceConfig
+	conf      *config.Config
 	db        *leveldb.Keys
 	HsmClient *hsm.HsmClient
 	wallet.UnimplementedWalletServiceServer
@@ -43,15 +37,15 @@ func (s *RpcService) Stopped() bool {
 	return s.stopped.Load()
 }
 
-func NewRpcService(db *leveldb.Keys, config *RpcServiceConfig) (*RpcService, error) {
+func NewRpcService(db *leveldb.Keys, conf *config.Config) (*RpcService, error) {
 	rpcService := &RpcService{
-		RpcServiceConfig: config,
-		db:               db,
+		conf: conf,
+		db:   db,
 	}
 	var hsmCli *hsm.HsmClient
 	var hsmErr error
-	if config.HsmEnable {
-		hsmCli, hsmErr = hsm.NewHSMClient(context.Background(), config.KeyPath, config.KeyName)
+	if conf.HsmEnable {
+		hsmCli, hsmErr = hsm.NewHSMClient(context.Background(), conf.KeyPath, conf.KeyName)
 		if hsmErr != nil {
 			log.Error("new hsm client fail", "hsmErr", hsmErr)
 			return nil, hsmErr
@@ -63,26 +57,31 @@ func NewRpcService(db *leveldb.Keys, config *RpcServiceConfig) (*RpcService, err
 
 func (s *RpcService) Start(ctx context.Context) error {
 	go func(s *RpcService) {
-		addr := fmt.Sprintf("%s:%d", s.Hostname, s.Port)
-		log.Info("start rpc services", "addr", addr)
-		listener, err := net.Listen("tcp", addr)
-		if err != nil {
-			log.Error("Could not start tcp listener. ")
-		}
+
+		addr := fmt.Sprintf("%s:%d", s.conf.RpcServer.Host, s.conf.RpcServer.Port)
 
 		opt := grpc.MaxRecvMsgSize(MaxReceivedMessageSize)
 
-		gs := grpc.NewServer(
-			opt,
-			grpc.ChainUnaryInterceptor(
-				nil,
-			),
-		)
-		reflection.Register(gs)
+		dispatcher, err := chaindispatcher.NewChainDispatcher(s.conf)
+		if err != nil {
+			log.Error("new chain dispatcher fail", "err", err)
+			return
+		}
 
-		wallet.RegisterWalletServiceServer(gs, s)
+		gs := grpc.NewServer(opt, grpc.ChainUnaryInterceptor(dispatcher.Interceptor))
+		defer gs.GracefulStop()
 
-		log.Info("Grpc info", "port", s.Port, "address", listener.Addr())
+		wallet.RegisterWalletServiceServer(gs, dispatcher)
+
+		listener, err := net.Listen("tcp", addr)
+		if err != nil {
+			log.Error("Could not start tcp listener. ")
+			return
+		}
+		reflection.Register(gs) // grpcui -plaintext 127.0.0.1:port
+
+		log.Info("Grpc info", "port", s.conf.RpcServer.Port, "address", listener.Addr())
+
 		if err := gs.Serve(listener); err != nil {
 			log.Error("Could not GRPC services")
 		}

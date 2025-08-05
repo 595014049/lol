@@ -20,14 +20,10 @@ type ChainAdaptor struct {
 	HsmClient *hsm.HsmClient
 }
 
-func NewChainAdaptor(conf *config.Config, db *leveldb.Keys) (chain.IChainAdaptor, error) {
-	hsmClient, err := hsm.NewHSMClient(context.Background(), conf.KeyPath, conf.KeyName)
-	if err != nil {
-		log.Error("new hsm client fail", "err", err)
-	}
+func NewChainAdaptor(conf *config.Config, db *leveldb.Keys, hsmCli *hsm.HsmClient) (chain.IChainAdaptor, error) {
 	return &ChainAdaptor{
 		db:        db,
-		HsmClient: hsmClient,
+		HsmClient: hsmCli,
 	}, nil
 }
 

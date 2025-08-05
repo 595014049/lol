@@ -11,7 +11,6 @@ import (
 	"github.com/the-web3/wallet-sign-s6/common/cliapp"
 	"github.com/the-web3/wallet-sign-s6/config"
 	flags2 "github.com/the-web3/wallet-sign-s6/flags"
-	"github.com/the-web3/wallet-sign-s6/leveldb"
 	"github.com/the-web3/wallet-sign-s6/services/rpc"
 )
 
@@ -24,13 +23,7 @@ func runRpc(ctx *cli.Context, shutdown context.CancelCauseFunc) (cliapp.Lifecycl
 		log.Error("new config fail", "err", err)
 		return nil, err
 	}
-
-	db, err := leveldb.NewKeyStore(cfg.LevelDbPath)
-	if err != nil {
-		log.Error("new key store level db", "err", err)
-		return nil, err
-	}
-	return rpc.NewRpcService(db, cfg)
+	return rpc.NewRpcService(cfg)
 }
 
 func NewCli() *cli.App {

@@ -16,6 +16,7 @@ import (
 	"github.com/the-web3/wallet-sign-s6/chain/ethereum"
 	"github.com/the-web3/wallet-sign-s6/chain/solana"
 	"github.com/the-web3/wallet-sign-s6/config"
+	"github.com/the-web3/wallet-sign-s6/hsm"
 	"github.com/the-web3/wallet-sign-s6/leveldb"
 	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"
 )
@@ -39,7 +40,7 @@ func NewChainDispatcher(conf *config.Config) (*ChainDispatcher, error) {
 	dispatcher := ChainDispatcher{
 		registry: make(map[ChainType]chain.IChainAdaptor),
 	}
-	chainAdaptorFactoryMap := map[ChainType]func(conf *config.Config, db *leveldb.Keys) (chain.IChainAdaptor, error){
+	chainAdaptorFactoryMap := map[ChainType]func(conf *config.Config, db *leveldb.Keys, hsmCli *hsm.HsmClient) (chain.IChainAdaptor, error){
 		bitcoin.ChainName:  bitcoin.NewChainAdaptor,
 		ethereum.ChainName: ethereum.NewChainAdaptor,
 		solana.ChainName:   solana.NewChainAdaptor,
@@ -55,10 +56,19 @@ func NewChainDispatcher(conf *config.Config) (*ChainDispatcher, error) {
 		log.Error("new key store level db", "err", err)
 		return nil, err
 	}
+	var hsmClient *hsm.HsmClient
+	var errHsmCli error
 
+	if conf.HsmEnable {
+		hsmClient, errHsmCli = hsm.NewHSMClient(context.Background(), conf.KeyPath, conf.KeyName)
+		if errHsmCli != nil {
+			log.Error("new hsm client fail", "err", errHsmCli)
+			return nil, errHsmCli
+		}
+	}
 	for _, c := range conf.Chains {
 		if factory, ok := chainAdaptorFactoryMap[c]; ok {
-			adaptor, err := factory(conf, db)
+			adaptor, err := factory(conf, db, hsmClient)
 			if err != nil {
 				log.Crit("failed to setup chain", "chain", c, "error", err)
 			}

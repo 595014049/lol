@@ -14,7 +14,6 @@ import (
 	"github.com/the-web3/wallet-sign-s6/chaindispatcher"
 	"github.com/the-web3/wallet-sign-s6/config"
 	"github.com/the-web3/wallet-sign-s6/hsm"
-	"github.com/the-web3/wallet-sign-s6/leveldb"
 	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"
 )
 
@@ -22,7 +21,6 @@ const MaxReceivedMessageSize = 1024 * 1024 * 30000
 
 type RpcService struct {
 	conf      *config.Config
-	db        *leveldb.Keys
 	HsmClient *hsm.HsmClient
 	wallet.UnimplementedWalletServiceServer
 	stopped atomic.Bool
@@ -37,10 +35,9 @@ func (s *RpcService) Stopped() bool {
 	return s.stopped.Load()
 }
 
-func NewRpcService(db *leveldb.Keys, conf *config.Config) (*RpcService, error) {
+func NewRpcService(conf *config.Config) (*RpcService, error) {
 	rpcService := &RpcService{
 		conf: conf,
-		db:   db,
 	}
 	var hsmCli *hsm.HsmClient
 	var hsmErr error

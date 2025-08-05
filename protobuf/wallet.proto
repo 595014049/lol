@@ -53,6 +53,27 @@ message CreateKeyPairAndExportPublicKeyResponse{
   repeated ExportPublicKey public_key_list = 3;
 }
 
+message ExportPublicKeyWithAddress {
+  string public_key = 1;
+  string compress_public_key = 2;
+  string address = 3;
+}
+
+message CreateKeyPairsWithAddressesRequest {
+  string consumer_token = 1;
+  string chain_name = 2;
+  string network = 3;
+  string sign_type = 4;
+  uint64 key_num  = 5;
+}
+
+message CreateKeyPairsWithAddressesResponse{
+  ReturnCode code = 1;
+  string message = 2;
+  repeated ExportPublicKeyWithAddress public_key_addresses = 3;
+}
+
+
 message BuildAndSignTransactionRequest {
   string consumer_token = 1;
   string chain_name = 2;
@@ -101,6 +122,7 @@ service WalletService {
   rpc getChainSignMethod(ChainSignMethodRequest) returns(ChainSignMethodResponse) {}
   rpc getChainSchema(ChainSchemaRequest) returns (ChainSchemaResponse) {}
   rpc createKeyPairsExportPublicKeyList(CreateKeyPairAndExportPublicKeyRequest) returns (CreateKeyPairAndExportPublicKeyResponse) {}
+  rpc createKeyPairsWithAddresses(CreateKeyPairsWithAddressesRequest) returns (CreateKeyPairsWithAddressesResponse) {}
   rpc buildAndSignTransaction(BuildAndSignTransactionRequest) returns (BuildAndSignTransactionResponse);
   rpc buildAndSignBatchTransaction(BuildAndSignBatchTransactionRequest) returns (BuildAndSignBatchTransactionResponse);
 }

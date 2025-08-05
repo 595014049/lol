@@ -9,7 +9,9 @@ import (
 	"github.com/ethereum/go-ethereum/crypto"
 )
 
-func CreateECDSAKeyPair() (string, string, string, error) {
+type ECDSASigner struct{}
+
+func (ecdsa *ECDSASigner) CreateKeyPair() (string, string, string, error) {
 	privateKey, err := crypto.GenerateKey()
 	if err != nil {
 		log.Error("generate key fail", "err", err)
@@ -22,7 +24,7 @@ func CreateECDSAKeyPair() (string, string, string, error) {
 	return priKeyStr, pubKeyStr, compressPubkeyStr, nil
 }
 
-func SignECDSAMessage(privKey string, txMsg string) (string, error) {
+func (ecdsa *ECDSASigner) SignMessage(privKey string, txMsg string) (string, error) {
 	hash := common.HexToHash(txMsg)
 	privByte, err := hex.DecodeString(privKey)
 	if err != nil {
@@ -42,7 +44,7 @@ func SignECDSAMessage(privKey string, txMsg string) (string, error) {
 	return hex.EncodeToString(signatureByte), nil
 }
 
-func VerifyEcdsaSignature(publicKey, txHash, signature string) (bool, error) {
+func (ecdsa *ECDSASigner) VerifySignature(publicKey, txHash, signature string) (bool, error) {
 	// Convert public key from hexadecimal to bytes
 	pubKeyBytes, err := hex.DecodeString(publicKey)
 	if err != nil {
@@ -67,7 +69,3 @@ func VerifyEcdsaSignature(publicKey, txHash, signature string) (bool, error) {
 	// Verify the transaction signature using the public key
 	return crypto.VerifySignature(pubKeyBytes, txHashBytes, sigBytes[:64]), nil
 }
-
-/*
- * 做一个 interface, 将 ecdsa, eddsa 和 rsa 集成到抽象，rpc 调度按照模块调度即可
- */

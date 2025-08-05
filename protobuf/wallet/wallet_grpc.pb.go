@@ -22,6 +22,7 @@ const (
 	WalletService_GetChainSignMethod_FullMethodName                = "/theweb3.wallet.WalletService/getChainSignMethod"
 	WalletService_GetChainSchema_FullMethodName                    = "/theweb3.wallet.WalletService/getChainSchema"
 	WalletService_CreateKeyPairsExportPublicKeyList_FullMethodName = "/theweb3.wallet.WalletService/createKeyPairsExportPublicKeyList"
+	WalletService_CreateKeyPairsWithAddresses_FullMethodName       = "/theweb3.wallet.WalletService/createKeyPairsWithAddresses"
 	WalletService_BuildAndSignTransaction_FullMethodName           = "/theweb3.wallet.WalletService/buildAndSignTransaction"
 	WalletService_BuildAndSignBatchTransaction_FullMethodName      = "/theweb3.wallet.WalletService/buildAndSignBatchTransaction"
 )
@@ -33,6 +34,7 @@ type WalletServiceClient interface {
 	GetChainSignMethod(ctx context.Context, in *ChainSignMethodRequest, opts ...grpc.CallOption) (*ChainSignMethodResponse, error)
 	GetChainSchema(ctx context.Context, in *ChainSchemaRequest, opts ...grpc.CallOption) (*ChainSchemaResponse, error)
 	CreateKeyPairsExportPublicKeyList(ctx context.Context, in *CreateKeyPairAndExportPublicKeyRequest, opts ...grpc.CallOption) (*CreateKeyPairAndExportPublicKeyResponse, error)
+	CreateKeyPairsWithAddresses(ctx context.Context, in *CreateKeyPairsWithAddressesRequest, opts ...grpc.CallOption) (*CreateKeyPairsWithAddressesResponse, error)
 	BuildAndSignTransaction(ctx context.Context, in *BuildAndSignTransactionRequest, opts ...grpc.CallOption) (*BuildAndSignTransactionResponse, error)
 	BuildAndSignBatchTransaction(ctx context.Context, in *BuildAndSignBatchTransactionRequest, opts ...grpc.CallOption) (*BuildAndSignBatchTransactionResponse, error)
 }
@@ -75,6 +77,16 @@ func (c *walletServiceClient) CreateKeyPairsExportPublicKeyList(ctx context.Cont
 	return out, nil
 }
 
+func (c *walletServiceClient) CreateKeyPairsWithAddresses(ctx context.Context, in *CreateKeyPairsWithAddressesRequest, opts ...grpc.CallOption) (*CreateKeyPairsWithAddressesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateKeyPairsWithAddressesResponse)
+	err := c.cc.Invoke(ctx, WalletService_CreateKeyPairsWithAddresses_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *walletServiceClient) BuildAndSignTransaction(ctx context.Context, in *BuildAndSignTransactionRequest, opts ...grpc.CallOption) (*BuildAndSignTransactionResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(BuildAndSignTransactionResponse)
@@ -102,6 +114,7 @@ type WalletServiceServer interface {
 	GetChainSignMethod(context.Context, *ChainSignMethodRequest) (*ChainSignMethodResponse, error)
 	GetChainSchema(context.Context, *ChainSchemaRequest) (*ChainSchemaResponse, error)
 	CreateKeyPairsExportPublicKeyList(context.Context, *CreateKeyPairAndExportPublicKeyRequest) (*CreateKeyPairAndExportPublicKeyResponse, error)
+	CreateKeyPairsWithAddresses(context.Context, *CreateKeyPairsWithAddressesRequest) (*CreateKeyPairsWithAddressesResponse, error)
 	BuildAndSignTransaction(context.Context, *BuildAndSignTransactionRequest) (*BuildAndSignTransactionResponse, error)
 	BuildAndSignBatchTransaction(context.Context, *BuildAndSignBatchTransactionRequest) (*BuildAndSignBatchTransactionResponse, error)
 }
@@ -121,6 +134,9 @@ func (UnimplementedWalletServiceServer) GetChainSchema(context.Context, *ChainSc
 }
 func (UnimplementedWalletServiceServer) CreateKeyPairsExportPublicKeyList(context.Context, *CreateKeyPairAndExportPublicKeyRequest) (*CreateKeyPairAndExportPublicKeyResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateKeyPairsExportPublicKeyList not implemented")
+}
+func (UnimplementedWalletServiceServer) CreateKeyPairsWithAddresses(context.Context, *CreateKeyPairsWithAddressesRequest) (*CreateKeyPairsWithAddressesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateKeyPairsWithAddresses not implemented")
 }
 func (UnimplementedWalletServiceServer) BuildAndSignTransaction(context.Context, *BuildAndSignTransactionRequest) (*BuildAndSignTransactionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method BuildAndSignTransaction not implemented")
@@ -202,6 +218,24 @@ func _WalletService_CreateKeyPairsExportPublicKeyList_Handler(srv interface{}, c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WalletService_CreateKeyPairsWithAddresses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateKeyPairsWithAddressesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WalletServiceServer).CreateKeyPairsWithAddresses(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WalletService_CreateKeyPairsWithAddresses_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WalletServiceServer).CreateKeyPairsWithAddresses(ctx, req.(*CreateKeyPairsWithAddressesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _WalletService_BuildAndSignTransaction_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(BuildAndSignTransactionRequest)
 	if err := dec(in); err != nil {
@@ -256,6 +290,10 @@ var WalletService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "createKeyPairsExportPublicKeyList",
 			Handler:    _WalletService_CreateKeyPairsExportPublicKeyList_Handler,
+		},
+		{
+			MethodName: "createKeyPairsWithAddresses",
+			Handler:    _WalletService_CreateKeyPairsWithAddresses_Handler,
 		},
 		{
 			MethodName: "buildAndSignTransaction",

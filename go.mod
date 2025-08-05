@@ -8,6 +8,7 @@ require (
 	cloud.google.com/go/kms v1.22.0
 	github.com/dapplink-labs/wallet-sign-go v0.0.0-20250326061615-ec1ecaffef92
 	github.com/ethereum/go-ethereum v1.16.1
+	github.com/pkg/errors v0.9.1
 	github.com/syndtr/goleveldb v1.0.1-0.20210819022825-2ae1ddf74ef7
 	github.com/urfave/cli/v2 v2.27.7
 	google.golang.org/api v0.244.0

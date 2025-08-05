@@ -1,4 +1,4 @@
-level_db_path: "./data"
+level_db_path: "./data/keys"
 rpc_server:
   host: 0.0.0.0
   port: 8189

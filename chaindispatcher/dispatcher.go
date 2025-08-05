@@ -16,6 +16,7 @@ import (
 	"github.com/the-web3/wallet-sign-s6/chain/ethereum"
 	"github.com/the-web3/wallet-sign-s6/chain/solana"
 	"github.com/the-web3/wallet-sign-s6/config"
+	"github.com/the-web3/wallet-sign-s6/leveldb"
 	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"
 )
 
@@ -38,7 +39,7 @@ func NewChainDispatcher(conf *config.Config) (*ChainDispatcher, error) {
 	dispatcher := ChainDispatcher{
 		registry: make(map[ChainType]chain.IChainAdaptor),
 	}
-	chainAdaptorFactoryMap := map[ChainType]func(conf *config.Config) (chain.IChainAdaptor, error){
+	chainAdaptorFactoryMap := map[ChainType]func(conf *config.Config, db *leveldb.Keys) (chain.IChainAdaptor, error){
 		bitcoin.ChainName:  bitcoin.NewChainAdaptor,
 		ethereum.ChainName: ethereum.NewChainAdaptor,
 		solana.ChainName:   solana.NewChainAdaptor,
@@ -48,9 +49,16 @@ func NewChainDispatcher(conf *config.Config) (*ChainDispatcher, error) {
 		ethereum.ChainName,
 		solana.ChainName,
 	}
+
+	db, err := leveldb.NewKeyStore(conf.LevelDbPath)
+	if err != nil {
+		log.Error("new key store level db", "err", err)
+		return nil, err
+	}
+
 	for _, c := range conf.Chains {
 		if factory, ok := chainAdaptorFactoryMap[c]; ok {
-			adaptor, err := factory(conf)
+			adaptor, err := factory(conf, db)
 			if err != nil {
 				log.Crit("failed to setup chain", "chain", c, "error", err)
 			}
@@ -131,6 +139,17 @@ func (d *ChainDispatcher) CreateKeyPairsExportPublicKeyList(ctx context.Context,
 		}, nil
 	}
 	return d.registry[request.ChainName].CreateKeyPairsExportPublicKeyList(ctx, request)
+}
+
+func (d *ChainDispatcher) CreateKeyPairsWithAddresses(ctx context.Context, request *wallet.CreateKeyPairsWithAddressesRequest) (*wallet.CreateKeyPairsWithAddressesResponse, error) {
+	resp := d.preHandler(request)
+	if resp != nil {
+		return &wallet.CreateKeyPairsWithAddressesResponse{
+			Code:    resp.Code,
+			Message: resp.Message,
+		}, nil
+	}
+	return d.registry[request.ChainName].CreateKeyPairsWithAddresses(ctx, request)
 }
 
 func (d *ChainDispatcher) BuildAndSignTransaction(ctx context.Context, request *wallet.BuildAndSignTransactionRequest) (*wallet.BuildAndSignTransactionResponse, error) {

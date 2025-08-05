@@ -511,6 +511,202 @@ func (x *CreateKeyPairAndExportPublicKeyResponse) GetPublicKeyList() []*ExportPu
 	return nil
 }
 
+type ExportPublicKeyWithAddress struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	PublicKey         string                 `protobuf:"bytes,1,opt,name=public_key,json=publicKey,proto3" json:"public_key,omitempty"`
+	CompressPublicKey string                 `protobuf:"bytes,2,opt,name=compress_public_key,json=compressPublicKey,proto3" json:"compress_public_key,omitempty"`
+	Address           string                 `protobuf:"bytes,3,opt,name=address,proto3" json:"address,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ExportPublicKeyWithAddress) Reset() {
+	*x = ExportPublicKeyWithAddress{}
+	mi := &file_protobuf_wallet_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExportPublicKeyWithAddress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExportPublicKeyWithAddress) ProtoMessage() {}
+
+func (x *ExportPublicKeyWithAddress) ProtoReflect() protoreflect.Message {
+	mi := &file_protobuf_wallet_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExportPublicKeyWithAddress.ProtoReflect.Descriptor instead.
+func (*ExportPublicKeyWithAddress) Descriptor() ([]byte, []int) {
+	return file_protobuf_wallet_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ExportPublicKeyWithAddress) GetPublicKey() string {
+	if x != nil {
+		return x.PublicKey
+	}
+	return ""
+}
+
+func (x *ExportPublicKeyWithAddress) GetCompressPublicKey() string {
+	if x != nil {
+		return x.CompressPublicKey
+	}
+	return ""
+}
+
+func (x *ExportPublicKeyWithAddress) GetAddress() string {
+	if x != nil {
+		return x.Address
+	}
+	return ""
+}
+
+type CreateKeyPairsWithAddressesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ConsumerToken string                 `protobuf:"bytes,1,opt,name=consumer_token,json=consumerToken,proto3" json:"consumer_token,omitempty"`
+	ChainName     string                 `protobuf:"bytes,2,opt,name=chain_name,json=chainName,proto3" json:"chain_name,omitempty"`
+	Network       string                 `protobuf:"bytes,3,opt,name=network,proto3" json:"network,omitempty"`
+	SignType      string                 `protobuf:"bytes,4,opt,name=sign_type,json=signType,proto3" json:"sign_type,omitempty"`
+	KeyNum        uint64                 `protobuf:"varint,5,opt,name=key_num,json=keyNum,proto3" json:"key_num,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateKeyPairsWithAddressesRequest) Reset() {
+	*x = CreateKeyPairsWithAddressesRequest{}
+	mi := &file_protobuf_wallet_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateKeyPairsWithAddressesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateKeyPairsWithAddressesRequest) ProtoMessage() {}
+
+func (x *CreateKeyPairsWithAddressesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_protobuf_wallet_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateKeyPairsWithAddressesRequest.ProtoReflect.Descriptor instead.
+func (*CreateKeyPairsWithAddressesRequest) Descriptor() ([]byte, []int) {
+	return file_protobuf_wallet_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *CreateKeyPairsWithAddressesRequest) GetConsumerToken() string {
+	if x != nil {
+		return x.ConsumerToken
+	}
+	return ""
+}
+
+func (x *CreateKeyPairsWithAddressesRequest) GetChainName() string {
+	if x != nil {
+		return x.ChainName
+	}
+	return ""
+}
+
+func (x *CreateKeyPairsWithAddressesRequest) GetNetwork() string {
+	if x != nil {
+		return x.Network
+	}
+	return ""
+}
+
+func (x *CreateKeyPairsWithAddressesRequest) GetSignType() string {
+	if x != nil {
+		return x.SignType
+	}
+	return ""
+}
+
+func (x *CreateKeyPairsWithAddressesRequest) GetKeyNum() uint64 {
+	if x != nil {
+		return x.KeyNum
+	}
+	return 0
+}
+
+type CreateKeyPairsWithAddressesResponse struct {
+	state              protoimpl.MessageState        `protogen:"open.v1"`
+	Code               ReturnCode                    `protobuf:"varint,1,opt,name=code,proto3,enum=theweb3.wallet.ReturnCode" json:"code,omitempty"`
+	Message            string                        `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	PublicKeyAddresses []*ExportPublicKeyWithAddress `protobuf:"bytes,3,rep,name=public_key_addresses,json=publicKeyAddresses,proto3" json:"public_key_addresses,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *CreateKeyPairsWithAddressesResponse) Reset() {
+	*x = CreateKeyPairsWithAddressesResponse{}
+	mi := &file_protobuf_wallet_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateKeyPairsWithAddressesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateKeyPairsWithAddressesResponse) ProtoMessage() {}
+
+func (x *CreateKeyPairsWithAddressesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_protobuf_wallet_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateKeyPairsWithAddressesResponse.ProtoReflect.Descriptor instead.
+func (*CreateKeyPairsWithAddressesResponse) Descriptor() ([]byte, []int) {
+	return file_protobuf_wallet_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *CreateKeyPairsWithAddressesResponse) GetCode() ReturnCode {
+	if x != nil {
+		return x.Code
+	}
+	return ReturnCode_ERROR
+}
+
+func (x *CreateKeyPairsWithAddressesResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *CreateKeyPairsWithAddressesResponse) GetPublicKeyAddresses() []*ExportPublicKeyWithAddress {
+	if x != nil {
+		return x.PublicKeyAddresses
+	}
+	return nil
+}
+
 type BuildAndSignTransactionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ConsumerToken string                 `protobuf:"bytes,1,opt,name=consumer_token,json=consumerToken,proto3" json:"consumer_token,omitempty"`
@@ -528,7 +724,7 @@ type BuildAndSignTransactionRequest struct {
 
 func (x *BuildAndSignTransactionRequest) Reset() {
 	*x = BuildAndSignTransactionRequest{}
-	mi := &file_protobuf_wallet_proto_msgTypes[7]
+	mi := &file_protobuf_wallet_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -540,7 +736,7 @@ func (x *BuildAndSignTransactionRequest) String() string {
 func (*BuildAndSignTransactionRequest) ProtoMessage() {}
 
 func (x *BuildAndSignTransactionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_protobuf_wallet_proto_msgTypes[7]
+	mi := &file_protobuf_wallet_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -553,7 +749,7 @@ func (x *BuildAndSignTransactionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildAndSignTransactionRequest.ProtoReflect.Descriptor instead.
 func (*BuildAndSignTransactionRequest) Descriptor() ([]byte, []int) {
-	return file_protobuf_wallet_proto_rawDescGZIP(), []int{7}
+	return file_protobuf_wallet_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *BuildAndSignTransactionRequest) GetConsumerToken() string {
@@ -630,7 +826,7 @@ type BuildAndSignTransactionResponse struct {
 
 func (x *BuildAndSignTransactionResponse) Reset() {
 	*x = BuildAndSignTransactionResponse{}
-	mi := &file_protobuf_wallet_proto_msgTypes[8]
+	mi := &file_protobuf_wallet_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -642,7 +838,7 @@ func (x *BuildAndSignTransactionResponse) String() string {
 func (*BuildAndSignTransactionResponse) ProtoMessage() {}
 
 func (x *BuildAndSignTransactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_protobuf_wallet_proto_msgTypes[8]
+	mi := &file_protobuf_wallet_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -655,7 +851,7 @@ func (x *BuildAndSignTransactionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildAndSignTransactionResponse.ProtoReflect.Descriptor instead.
 func (*BuildAndSignTransactionResponse) Descriptor() ([]byte, []int) {
-	return file_protobuf_wallet_proto_rawDescGZIP(), []int{8}
+	return file_protobuf_wallet_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *BuildAndSignTransactionResponse) GetCode() ReturnCode {
@@ -692,7 +888,7 @@ type TransactionMessage struct {
 
 func (x *TransactionMessage) Reset() {
 	*x = TransactionMessage{}
-	mi := &file_protobuf_wallet_proto_msgTypes[9]
+	mi := &file_protobuf_wallet_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -704,7 +900,7 @@ func (x *TransactionMessage) String() string {
 func (*TransactionMessage) ProtoMessage() {}
 
 func (x *TransactionMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_protobuf_wallet_proto_msgTypes[9]
+	mi := &file_protobuf_wallet_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -717,7 +913,7 @@ func (x *TransactionMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransactionMessage.ProtoReflect.Descriptor instead.
 func (*TransactionMessage) Descriptor() ([]byte, []int) {
-	return file_protobuf_wallet_proto_rawDescGZIP(), []int{9}
+	return file_protobuf_wallet_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *TransactionMessage) GetPublicKey() string {
@@ -765,7 +961,7 @@ type TransactionWithSign struct {
 
 func (x *TransactionWithSign) Reset() {
 	*x = TransactionWithSign{}
-	mi := &file_protobuf_wallet_proto_msgTypes[10]
+	mi := &file_protobuf_wallet_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -777,7 +973,7 @@ func (x *TransactionWithSign) String() string {
 func (*TransactionWithSign) ProtoMessage() {}
 
 func (x *TransactionWithSign) ProtoReflect() protoreflect.Message {
-	mi := &file_protobuf_wallet_proto_msgTypes[10]
+	mi := &file_protobuf_wallet_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -790,7 +986,7 @@ func (x *TransactionWithSign) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransactionWithSign.ProtoReflect.Descriptor instead.
 func (*TransactionWithSign) Descriptor() ([]byte, []int) {
-	return file_protobuf_wallet_proto_rawDescGZIP(), []int{10}
+	return file_protobuf_wallet_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *TransactionWithSign) GetTxMessageHash() string {
@@ -819,7 +1015,7 @@ type BuildAndSignBatchTransactionRequest struct {
 
 func (x *BuildAndSignBatchTransactionRequest) Reset() {
 	*x = BuildAndSignBatchTransactionRequest{}
-	mi := &file_protobuf_wallet_proto_msgTypes[11]
+	mi := &file_protobuf_wallet_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -831,7 +1027,7 @@ func (x *BuildAndSignBatchTransactionRequest) String() string {
 func (*BuildAndSignBatchTransactionRequest) ProtoMessage() {}
 
 func (x *BuildAndSignBatchTransactionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_protobuf_wallet_proto_msgTypes[11]
+	mi := &file_protobuf_wallet_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -844,7 +1040,7 @@ func (x *BuildAndSignBatchTransactionRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use BuildAndSignBatchTransactionRequest.ProtoReflect.Descriptor instead.
 func (*BuildAndSignBatchTransactionRequest) Descriptor() ([]byte, []int) {
-	return file_protobuf_wallet_proto_rawDescGZIP(), []int{11}
+	return file_protobuf_wallet_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *BuildAndSignBatchTransactionRequest) GetConsumerToken() string {
@@ -886,7 +1082,7 @@ type BuildAndSignBatchTransactionResponse struct {
 
 func (x *BuildAndSignBatchTransactionResponse) Reset() {
 	*x = BuildAndSignBatchTransactionResponse{}
-	mi := &file_protobuf_wallet_proto_msgTypes[12]
+	mi := &file_protobuf_wallet_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -898,7 +1094,7 @@ func (x *BuildAndSignBatchTransactionResponse) String() string {
 func (*BuildAndSignBatchTransactionResponse) ProtoMessage() {}
 
 func (x *BuildAndSignBatchTransactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_protobuf_wallet_proto_msgTypes[12]
+	mi := &file_protobuf_wallet_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -911,7 +1107,7 @@ func (x *BuildAndSignBatchTransactionResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use BuildAndSignBatchTransactionResponse.ProtoReflect.Descriptor instead.
 func (*BuildAndSignBatchTransactionResponse) Descriptor() ([]byte, []int) {
-	return file_protobuf_wallet_proto_rawDescGZIP(), []int{12}
+	return file_protobuf_wallet_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *BuildAndSignBatchTransactionResponse) GetCode() ReturnCode {
@@ -977,7 +1173,23 @@ const file_protobuf_wallet_proto_rawDesc = "" +
 	"'CreateKeyPairAndExportPublicKeyResponse\x12.\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x1a.theweb3.wallet.ReturnCodeR\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12G\n" +
-	"\x0fpublic_key_list\x18\x03 \x03(\v2\x1f.theweb3.wallet.ExportPublicKeyR\rpublicKeyList\"\xd6\x02\n" +
+	"\x0fpublic_key_list\x18\x03 \x03(\v2\x1f.theweb3.wallet.ExportPublicKeyR\rpublicKeyList\"\x85\x01\n" +
+	"\x1aExportPublicKeyWithAddress\x12\x1d\n" +
+	"\n" +
+	"public_key\x18\x01 \x01(\tR\tpublicKey\x12.\n" +
+	"\x13compress_public_key\x18\x02 \x01(\tR\x11compressPublicKey\x12\x18\n" +
+	"\aaddress\x18\x03 \x01(\tR\aaddress\"\xba\x01\n" +
+	"\"CreateKeyPairsWithAddressesRequest\x12%\n" +
+	"\x0econsumer_token\x18\x01 \x01(\tR\rconsumerToken\x12\x1d\n" +
+	"\n" +
+	"chain_name\x18\x02 \x01(\tR\tchainName\x12\x18\n" +
+	"\anetwork\x18\x03 \x01(\tR\anetwork\x12\x1b\n" +
+	"\tsign_type\x18\x04 \x01(\tR\bsignType\x12\x17\n" +
+	"\akey_num\x18\x05 \x01(\x04R\x06keyNum\"\xcd\x01\n" +
+	"#CreateKeyPairsWithAddressesResponse\x12.\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x1a.theweb3.wallet.ReturnCodeR\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\\\n" +
+	"\x14public_key_addresses\x18\x03 \x03(\v2*.theweb3.wallet.ExportPublicKeyWithAddressR\x12publicKeyAddresses\"\xd6\x02\n" +
 	"\x1eBuildAndSignTransactionRequest\x12%\n" +
 	"\x0econsumer_token\x18\x01 \x01(\tR\rconsumerToken\x12\x1d\n" +
 	"\n" +
@@ -1018,11 +1230,12 @@ const file_protobuf_wallet_proto_rawDesc = "" +
 	"\n" +
 	"ReturnCode\x12\t\n" +
 	"\x05ERROR\x10\x00\x12\v\n" +
-	"\aSUCCESS\x10\x012\xf6\x04\n" +
+	"\aSUCCESS\x10\x012\x81\x06\n" +
 	"\rWalletService\x12g\n" +
 	"\x12getChainSignMethod\x12&.theweb3.wallet.ChainSignMethodRequest\x1a'.theweb3.wallet.ChainSignMethodResponse\"\x00\x12[\n" +
 	"\x0egetChainSchema\x12\".theweb3.wallet.ChainSchemaRequest\x1a#.theweb3.wallet.ChainSchemaResponse\"\x00\x12\x96\x01\n" +
-	"!createKeyPairsExportPublicKeyList\x126.theweb3.wallet.CreateKeyPairAndExportPublicKeyRequest\x1a7.theweb3.wallet.CreateKeyPairAndExportPublicKeyResponse\"\x00\x12z\n" +
+	"!createKeyPairsExportPublicKeyList\x126.theweb3.wallet.CreateKeyPairAndExportPublicKeyRequest\x1a7.theweb3.wallet.CreateKeyPairAndExportPublicKeyResponse\"\x00\x12\x88\x01\n" +
+	"\x1bcreateKeyPairsWithAddresses\x122.theweb3.wallet.CreateKeyPairsWithAddressesRequest\x1a3.theweb3.wallet.CreateKeyPairsWithAddressesResponse\"\x00\x12z\n" +
 	"\x17buildAndSignTransaction\x12..theweb3.wallet.BuildAndSignTransactionRequest\x1a/.theweb3.wallet.BuildAndSignTransactionResponse\x12\x89\x01\n" +
 	"\x1cbuildAndSignBatchTransaction\x123.theweb3.wallet.BuildAndSignBatchTransactionRequest\x1a4.theweb3.wallet.BuildAndSignBatchTransactionResponseB\x13Z\x11./protobuf/walletb\x06proto3"
 
@@ -1039,7 +1252,7 @@ func file_protobuf_wallet_proto_rawDescGZIP() []byte {
 }
 
 var file_protobuf_wallet_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_protobuf_wallet_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_protobuf_wallet_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_protobuf_wallet_proto_goTypes = []any{
 	(ReturnCode)(0),                                 // 0: theweb3.wallet.ReturnCode
 	(*ChainSignMethodRequest)(nil),                  // 1: theweb3.wallet.ChainSignMethodRequest
@@ -1049,37 +1262,44 @@ var file_protobuf_wallet_proto_goTypes = []any{
 	(*ExportPublicKey)(nil),                         // 5: theweb3.wallet.ExportPublicKey
 	(*CreateKeyPairAndExportPublicKeyRequest)(nil),  // 6: theweb3.wallet.CreateKeyPairAndExportPublicKeyRequest
 	(*CreateKeyPairAndExportPublicKeyResponse)(nil), // 7: theweb3.wallet.CreateKeyPairAndExportPublicKeyResponse
-	(*BuildAndSignTransactionRequest)(nil),          // 8: theweb3.wallet.BuildAndSignTransactionRequest
-	(*BuildAndSignTransactionResponse)(nil),         // 9: theweb3.wallet.BuildAndSignTransactionResponse
-	(*TransactionMessage)(nil),                      // 10: theweb3.wallet.TransactionMessage
-	(*TransactionWithSign)(nil),                     // 11: theweb3.wallet.TransactionWithSign
-	(*BuildAndSignBatchTransactionRequest)(nil),     // 12: theweb3.wallet.BuildAndSignBatchTransactionRequest
-	(*BuildAndSignBatchTransactionResponse)(nil),    // 13: theweb3.wallet.BuildAndSignBatchTransactionResponse
+	(*ExportPublicKeyWithAddress)(nil),              // 8: theweb3.wallet.ExportPublicKeyWithAddress
+	(*CreateKeyPairsWithAddressesRequest)(nil),      // 9: theweb3.wallet.CreateKeyPairsWithAddressesRequest
+	(*CreateKeyPairsWithAddressesResponse)(nil),     // 10: theweb3.wallet.CreateKeyPairsWithAddressesResponse
+	(*BuildAndSignTransactionRequest)(nil),          // 11: theweb3.wallet.BuildAndSignTransactionRequest
+	(*BuildAndSignTransactionResponse)(nil),         // 12: theweb3.wallet.BuildAndSignTransactionResponse
+	(*TransactionMessage)(nil),                      // 13: theweb3.wallet.TransactionMessage
+	(*TransactionWithSign)(nil),                     // 14: theweb3.wallet.TransactionWithSign
+	(*BuildAndSignBatchTransactionRequest)(nil),     // 15: theweb3.wallet.BuildAndSignBatchTransactionRequest
+	(*BuildAndSignBatchTransactionResponse)(nil),    // 16: theweb3.wallet.BuildAndSignBatchTransactionResponse
 }
 var file_protobuf_wallet_proto_depIdxs = []int32{
 	0,  // 0: theweb3.wallet.ChainSignMethodResponse.code:type_name -> theweb3.wallet.ReturnCode
 	0,  // 1: theweb3.wallet.ChainSchemaResponse.code:type_name -> theweb3.wallet.ReturnCode
 	0,  // 2: theweb3.wallet.CreateKeyPairAndExportPublicKeyResponse.code:type_name -> theweb3.wallet.ReturnCode
 	5,  // 3: theweb3.wallet.CreateKeyPairAndExportPublicKeyResponse.public_key_list:type_name -> theweb3.wallet.ExportPublicKey
-	0,  // 4: theweb3.wallet.BuildAndSignTransactionResponse.code:type_name -> theweb3.wallet.ReturnCode
-	10, // 5: theweb3.wallet.BuildAndSignBatchTransactionRequest.tx_msg:type_name -> theweb3.wallet.TransactionMessage
-	0,  // 6: theweb3.wallet.BuildAndSignBatchTransactionResponse.code:type_name -> theweb3.wallet.ReturnCode
-	11, // 7: theweb3.wallet.BuildAndSignBatchTransactionResponse.tx_with_sign:type_name -> theweb3.wallet.TransactionWithSign
-	1,  // 8: theweb3.wallet.WalletService.getChainSignMethod:input_type -> theweb3.wallet.ChainSignMethodRequest
-	3,  // 9: theweb3.wallet.WalletService.getChainSchema:input_type -> theweb3.wallet.ChainSchemaRequest
-	6,  // 10: theweb3.wallet.WalletService.createKeyPairsExportPublicKeyList:input_type -> theweb3.wallet.CreateKeyPairAndExportPublicKeyRequest
-	8,  // 11: theweb3.wallet.WalletService.buildAndSignTransaction:input_type -> theweb3.wallet.BuildAndSignTransactionRequest
-	12, // 12: theweb3.wallet.WalletService.buildAndSignBatchTransaction:input_type -> theweb3.wallet.BuildAndSignBatchTransactionRequest
-	2,  // 13: theweb3.wallet.WalletService.getChainSignMethod:output_type -> theweb3.wallet.ChainSignMethodResponse
-	4,  // 14: theweb3.wallet.WalletService.getChainSchema:output_type -> theweb3.wallet.ChainSchemaResponse
-	7,  // 15: theweb3.wallet.WalletService.createKeyPairsExportPublicKeyList:output_type -> theweb3.wallet.CreateKeyPairAndExportPublicKeyResponse
-	9,  // 16: theweb3.wallet.WalletService.buildAndSignTransaction:output_type -> theweb3.wallet.BuildAndSignTransactionResponse
-	13, // 17: theweb3.wallet.WalletService.buildAndSignBatchTransaction:output_type -> theweb3.wallet.BuildAndSignBatchTransactionResponse
-	13, // [13:18] is the sub-list for method output_type
-	8,  // [8:13] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	0,  // 4: theweb3.wallet.CreateKeyPairsWithAddressesResponse.code:type_name -> theweb3.wallet.ReturnCode
+	8,  // 5: theweb3.wallet.CreateKeyPairsWithAddressesResponse.public_key_addresses:type_name -> theweb3.wallet.ExportPublicKeyWithAddress
+	0,  // 6: theweb3.wallet.BuildAndSignTransactionResponse.code:type_name -> theweb3.wallet.ReturnCode
+	13, // 7: theweb3.wallet.BuildAndSignBatchTransactionRequest.tx_msg:type_name -> theweb3.wallet.TransactionMessage
+	0,  // 8: theweb3.wallet.BuildAndSignBatchTransactionResponse.code:type_name -> theweb3.wallet.ReturnCode
+	14, // 9: theweb3.wallet.BuildAndSignBatchTransactionResponse.tx_with_sign:type_name -> theweb3.wallet.TransactionWithSign
+	1,  // 10: theweb3.wallet.WalletService.getChainSignMethod:input_type -> theweb3.wallet.ChainSignMethodRequest
+	3,  // 11: theweb3.wallet.WalletService.getChainSchema:input_type -> theweb3.wallet.ChainSchemaRequest
+	6,  // 12: theweb3.wallet.WalletService.createKeyPairsExportPublicKeyList:input_type -> theweb3.wallet.CreateKeyPairAndExportPublicKeyRequest
+	9,  // 13: theweb3.wallet.WalletService.createKeyPairsWithAddresses:input_type -> theweb3.wallet.CreateKeyPairsWithAddressesRequest
+	11, // 14: theweb3.wallet.WalletService.buildAndSignTransaction:input_type -> theweb3.wallet.BuildAndSignTransactionRequest
+	15, // 15: theweb3.wallet.WalletService.buildAndSignBatchTransaction:input_type -> theweb3.wallet.BuildAndSignBatchTransactionRequest
+	2,  // 16: theweb3.wallet.WalletService.getChainSignMethod:output_type -> theweb3.wallet.ChainSignMethodResponse
+	4,  // 17: theweb3.wallet.WalletService.getChainSchema:output_type -> theweb3.wallet.ChainSchemaResponse
+	7,  // 18: theweb3.wallet.WalletService.createKeyPairsExportPublicKeyList:output_type -> theweb3.wallet.CreateKeyPairAndExportPublicKeyResponse
+	10, // 19: theweb3.wallet.WalletService.createKeyPairsWithAddresses:output_type -> theweb3.wallet.CreateKeyPairsWithAddressesResponse
+	12, // 20: theweb3.wallet.WalletService.buildAndSignTransaction:output_type -> theweb3.wallet.BuildAndSignTransactionResponse
+	16, // 21: theweb3.wallet.WalletService.buildAndSignBatchTransaction:output_type -> theweb3.wallet.BuildAndSignBatchTransactionResponse
+	16, // [16:22] is the sub-list for method output_type
+	10, // [10:16] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_protobuf_wallet_proto_init() }
@@ -1093,7 +1313,7 @@ func file_protobuf_wallet_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_protobuf_wallet_proto_rawDesc), len(file_protobuf_wallet_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   13,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

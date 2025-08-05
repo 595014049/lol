@@ -3,7 +3,6 @@ package rpc
 import (
 	"context"
 	"fmt"
-	"github.com/the-web3/wallet-sign-s6/config"
 	"net"
 	"sync/atomic"
 
@@ -13,6 +12,7 @@ import (
 	"github.com/ethereum/go-ethereum/log"
 
 	"github.com/the-web3/wallet-sign-s6/chaindispatcher"
+	"github.com/the-web3/wallet-sign-s6/config"
 	"github.com/the-web3/wallet-sign-s6/hsm"
 	"github.com/the-web3/wallet-sign-s6/leveldb"
 	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"

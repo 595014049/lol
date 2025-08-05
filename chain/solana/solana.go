@@ -33,10 +33,10 @@ func (c ChainAdaptor) CreateKeyPairsExportPublicKeyList(ctx context.Context, req
 	panic("implement me")
 }
 
-func (c ChainAdaptor) SignMessageSignature(ctx context.Context, req *wallet.SignMessageSignatureRequest) (*wallet.SignMessageSignatureResponse, error) {
+func (c ChainAdaptor) BuildAndSignTransaction(ctx context.Context, req *wallet.BuildAndSignTransactionRequest) (*wallet.BuildAndSignTransactionResponse, error) {
 	panic("implement me")
 }
 
-func (c ChainAdaptor) SignBatchMessageSignature(ctx context.Context, req *wallet.SignBatchMessageSignatureRequest) (*wallet.SignBatchMessageSignatureResponse, error) {
+func (c ChainAdaptor) BuildAndSignBatchTransaction(ctx context.Context, req *wallet.BuildAndSignBatchTransactionRequest) (*wallet.BuildAndSignBatchTransactionResponse, error) {
 	panic("implement me")
 }

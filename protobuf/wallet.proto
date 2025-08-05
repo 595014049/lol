@@ -53,7 +53,7 @@ message CreateKeyPairAndExportPublicKeyResponse{
   repeated ExportPublicKey public_key_list = 3;
 }
 
-message SignMessageSignatureRequest {
+message BuildAndSignTransactionRequest {
   string consumer_token = 1;
   string chain_name = 2;
   string network = 3;
@@ -65,43 +65,42 @@ message SignMessageSignatureRequest {
   string tx_base64_body = 9;
 }
 
-message SignMessageSignatureResponse {
+message BuildAndSignTransactionResponse {
   ReturnCode code = 1;
   string message = 2;
   string signature = 3;
 }
 
-message MessageHash {
+message TransactionMessage {
   string public_key = 1;
-  string tx_message_hash = 2;
-  string sign_type = 3;
-  string wallet_key_hash = 4;
-  string risk_key_hash = 5;
-  string tx_base64_body = 6;
+  string sign_type = 2;
+  string wallet_key_hash = 3;
+  string risk_key_hash = 4;
+  string tx_base64_body = 5;
 }
 
-message MessageSignature {
+message TransactionWithSign {
   string tx_message_hash = 1;
   string signature = 2;
 }
 
-message SignBatchMessageSignatureRequest {
+message BuildAndSignBatchTransactionRequest {
   string consumer_token = 1;
   string chain_name = 2;
   string network = 3;
-  repeated MessageHash message_hashes = 4;
+  repeated TransactionMessage tx_msg = 4;
 }
 
-message SignBatchMessageSignatureResponse {
+message BuildAndSignBatchTransactionResponse {
   ReturnCode code = 1;
   string message = 2;
-  repeated MessageSignature message_signatures = 3;
+  repeated TransactionWithSign tx_with_sign = 3;
 }
 
 service WalletService {
   rpc getChainSignMethod(ChainSignMethodRequest) returns(ChainSignMethodResponse) {}
   rpc getChainSchema(ChainSchemaRequest) returns (ChainSchemaResponse) {}
   rpc createKeyPairsExportPublicKeyList(CreateKeyPairAndExportPublicKeyRequest) returns (CreateKeyPairAndExportPublicKeyResponse) {}
-  rpc signMessageSignature(SignMessageSignatureRequest) returns (SignMessageSignatureResponse);
-  rpc signBatchMessageSignature(SignBatchMessageSignatureRequest) returns (SignBatchMessageSignatureResponse);
+  rpc buildAndSignTransaction(BuildAndSignTransactionRequest) returns (BuildAndSignTransactionResponse);
+  rpc buildAndSignBatchTransaction(BuildAndSignBatchTransactionRequest) returns (BuildAndSignBatchTransactionResponse);
 }

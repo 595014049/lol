@@ -10,6 +10,6 @@ type IChainAdaptor interface {
 	GetChainSignMethod(ctx context.Context, req *wallet.ChainSignMethodRequest) (*wallet.ChainSignMethodResponse, error)
 	GetChainSchema(ctx context.Context, req *wallet.ChainSchemaRequest) (*wallet.ChainSchemaResponse, error)
 	CreateKeyPairsExportPublicKeyList(ctx context.Context, req *wallet.CreateKeyPairAndExportPublicKeyRequest) (*wallet.CreateKeyPairAndExportPublicKeyResponse, error)
-	SignMessageSignature(ctx context.Context, req *wallet.SignMessageSignatureRequest) (*wallet.SignMessageSignatureResponse, error)
-	SignBatchMessageSignature(ctx context.Context, req *wallet.SignBatchMessageSignatureRequest) (*wallet.SignBatchMessageSignatureResponse, error)
+	BuildAndSignTransaction(ctx context.Context, req *wallet.BuildAndSignTransactionRequest) (*wallet.BuildAndSignTransactionResponse, error)
+	BuildAndSignBatchTransaction(ctx context.Context, req *wallet.BuildAndSignBatchTransactionRequest) (*wallet.BuildAndSignBatchTransactionResponse, error)
 }

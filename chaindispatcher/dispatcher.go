@@ -19,7 +19,10 @@ import (
 	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"
 )
 
+const AccessToken = "DappLinkTheWeb3202402290001"
+
 type CommonRequest interface {
+	GetConsumerToken() string
 	GetChainName() string
 }
 
@@ -67,23 +70,32 @@ func (d *ChainDispatcher) Interceptor(ctx context.Context, req interface{}, info
 			err = status.Errorf(codes.Internal, "Panic err: %v", e)
 		}
 	}()
-
 	pos := strings.LastIndex(info.FullMethod, "/")
 	method := info.FullMethod[pos+1:]
-
+	consumerToken := req.(CommonRequest).GetConsumerToken()
 	chainName := req.(CommonRequest).GetChainName()
-	log.Info(method, "chain", chainName, "req", req)
-
+	log.Info(method, "chain", chainName, "consumerToken", consumerToken, "req", req)
 	resp, err = handler(ctx, req)
 	log.Debug("Finish handling", "resp", resp, "err", err)
 	return
 }
 
 func (d *ChainDispatcher) preHandler(req interface{}) (resp *CommonReply) {
+	consumerToken := req.(CommonRequest).GetConsumerToken()
+	log.Debug("consumer token", "consumerToken", consumerToken, "req", req)
+	if consumerToken != AccessToken {
+		return &CommonReply{
+			Code:    wallet.ReturnCode_ERROR,
+			Message: "consumer token is error",
+		}
+	}
 	chainName := req.(CommonRequest).GetChainName()
-	log.Debug("chain", chainName, "req", req)
+	log.Debug("chain name", "chain", chainName, "req", req)
 	if _, ok := d.registry[chainName]; !ok {
-		return &CommonReply{}
+		return &CommonReply{
+			Code:    wallet.ReturnCode_ERROR,
+			Message: "unsupported chain",
+		}
 	}
 	return nil
 }
@@ -92,8 +104,8 @@ func (d *ChainDispatcher) GetChainSignMethod(ctx context.Context, request *walle
 	resp := d.preHandler(request)
 	if resp != nil {
 		return &wallet.ChainSignMethodResponse{
-			Code:    wallet.ReturnCode_ERROR,
-			Message: "unsupport method",
+			Code:    resp.Code,
+			Message: resp.Message,
 		}, nil
 	}
 	return d.registry[request.ChainName].GetChainSignMethod(ctx, request)
@@ -103,8 +115,8 @@ func (d *ChainDispatcher) GetChainSchema(ctx context.Context, request *wallet.Ch
 	resp := d.preHandler(request)
 	if resp != nil {
 		return &wallet.ChainSchemaResponse{
-			Code:    wallet.ReturnCode_ERROR,
-			Message: "unsupport method",
+			Code:    resp.Code,
+			Message: resp.Message,
 		}, nil
 	}
 	return d.registry[request.ChainName].GetChainSchema(ctx, request)
@@ -114,31 +126,31 @@ func (d *ChainDispatcher) CreateKeyPairsExportPublicKeyList(ctx context.Context,
 	resp := d.preHandler(request)
 	if resp != nil {
 		return &wallet.CreateKeyPairAndExportPublicKeyResponse{
-			Code:    wallet.ReturnCode_ERROR,
-			Message: "unsupport method",
+			Code:    resp.Code,
+			Message: resp.Message,
 		}, nil
 	}
 	return d.registry[request.ChainName].CreateKeyPairsExportPublicKeyList(ctx, request)
 }
 
-func (d *ChainDispatcher) SignMessageSignature(ctx context.Context, request *wallet.SignMessageSignatureRequest) (*wallet.SignMessageSignatureResponse, error) {
+func (d *ChainDispatcher) BuildAndSignTransaction(ctx context.Context, request *wallet.BuildAndSignTransactionRequest) (*wallet.BuildAndSignTransactionResponse, error) {
 	resp := d.preHandler(request)
 	if resp != nil {
-		return &wallet.SignMessageSignatureResponse{
-			Code:    wallet.ReturnCode_ERROR,
-			Message: "unsupport method",
+		return &wallet.BuildAndSignTransactionResponse{
+			Code:    resp.Code,
+			Message: resp.Message,
 		}, nil
 	}
-	return d.registry[request.ChainName].SignMessageSignature(ctx, request)
+	return d.registry[request.ChainName].BuildAndSignTransaction(ctx, request)
 }
 
-func (d *ChainDispatcher) SignBatchMessageSignature(ctx context.Context, request *wallet.SignBatchMessageSignatureRequest) (*wallet.SignBatchMessageSignatureResponse, error) {
+func (d *ChainDispatcher) BuildAndSignBatchTransaction(ctx context.Context, request *wallet.BuildAndSignBatchTransactionRequest) (*wallet.BuildAndSignBatchTransactionResponse, error) {
 	resp := d.preHandler(request)
 	if resp != nil {
-		return &wallet.SignBatchMessageSignatureResponse{
-			Code:    wallet.ReturnCode_ERROR,
-			Message: "unsupport method",
+		return &wallet.BuildAndSignBatchTransactionResponse{
+			Code:    resp.Code,
+			Message: resp.Message,
 		}, nil
 	}
-	return d.registry[request.ChainName].SignBatchMessageSignature(ctx, request)
+	return d.registry[request.ChainName].BuildAndSignBatchTransaction(ctx, request)
 }

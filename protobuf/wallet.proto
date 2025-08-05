@@ -43,8 +43,7 @@ message CreateKeyPairAndExportPublicKeyRequest {
   string consumer_token = 1;
   string chain_name = 2;
   string network = 3;
-  string sign_type = 4;
-  uint64 key_num  = 5;
+  uint64 key_num  = 4;
 }
 
 message CreateKeyPairAndExportPublicKeyResponse{
@@ -63,8 +62,7 @@ message CreateKeyPairsWithAddressesRequest {
   string consumer_token = 1;
   string chain_name = 2;
   string network = 3;
-  string sign_type = 4;
-  uint64 key_num  = 5;
+  uint64 key_num  = 4;
 }
 
 message CreateKeyPairsWithAddressesResponse{
@@ -89,7 +87,9 @@ message BuildAndSignTransactionRequest {
 message BuildAndSignTransactionResponse {
   ReturnCode code = 1;
   string message = 2;
-  string signature = 3;
+  string tx_message_hash = 3;
+  string tx_hash = 4;
+  string signed_tx = 5;
 }
 
 message TransactionMessage {
@@ -102,7 +102,8 @@ message TransactionMessage {
 
 message TransactionWithSign {
   string tx_message_hash = 1;
-  string signature = 2;
+  string tx_hash = 2;
+  string signed_tx = 3;
 }
 
 message BuildAndSignBatchTransactionRequest {

@@ -380,8 +380,7 @@ type CreateKeyPairAndExportPublicKeyRequest struct {
 	ConsumerToken string                 `protobuf:"bytes,1,opt,name=consumer_token,json=consumerToken,proto3" json:"consumer_token,omitempty"`
 	ChainName     string                 `protobuf:"bytes,2,opt,name=chain_name,json=chainName,proto3" json:"chain_name,omitempty"`
 	Network       string                 `protobuf:"bytes,3,opt,name=network,proto3" json:"network,omitempty"`
-	SignType      string                 `protobuf:"bytes,4,opt,name=sign_type,json=signType,proto3" json:"sign_type,omitempty"`
-	KeyNum        uint64                 `protobuf:"varint,5,opt,name=key_num,json=keyNum,proto3" json:"key_num,omitempty"`
+	KeyNum        uint64                 `protobuf:"varint,4,opt,name=key_num,json=keyNum,proto3" json:"key_num,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -433,13 +432,6 @@ func (x *CreateKeyPairAndExportPublicKeyRequest) GetChainName() string {
 func (x *CreateKeyPairAndExportPublicKeyRequest) GetNetwork() string {
 	if x != nil {
 		return x.Network
-	}
-	return ""
-}
-
-func (x *CreateKeyPairAndExportPublicKeyRequest) GetSignType() string {
-	if x != nil {
-		return x.SignType
 	}
 	return ""
 }
@@ -576,8 +568,7 @@ type CreateKeyPairsWithAddressesRequest struct {
 	ConsumerToken string                 `protobuf:"bytes,1,opt,name=consumer_token,json=consumerToken,proto3" json:"consumer_token,omitempty"`
 	ChainName     string                 `protobuf:"bytes,2,opt,name=chain_name,json=chainName,proto3" json:"chain_name,omitempty"`
 	Network       string                 `protobuf:"bytes,3,opt,name=network,proto3" json:"network,omitempty"`
-	SignType      string                 `protobuf:"bytes,4,opt,name=sign_type,json=signType,proto3" json:"sign_type,omitempty"`
-	KeyNum        uint64                 `protobuf:"varint,5,opt,name=key_num,json=keyNum,proto3" json:"key_num,omitempty"`
+	KeyNum        uint64                 `protobuf:"varint,4,opt,name=key_num,json=keyNum,proto3" json:"key_num,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -629,13 +620,6 @@ func (x *CreateKeyPairsWithAddressesRequest) GetChainName() string {
 func (x *CreateKeyPairsWithAddressesRequest) GetNetwork() string {
 	if x != nil {
 		return x.Network
-	}
-	return ""
-}
-
-func (x *CreateKeyPairsWithAddressesRequest) GetSignType() string {
-	if x != nil {
-		return x.SignType
 	}
 	return ""
 }
@@ -819,7 +803,9 @@ type BuildAndSignTransactionResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Code          ReturnCode             `protobuf:"varint,1,opt,name=code,proto3,enum=theweb3.wallet.ReturnCode" json:"code,omitempty"`
 	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	Signature     string                 `protobuf:"bytes,3,opt,name=signature,proto3" json:"signature,omitempty"`
+	TxMessageHash string                 `protobuf:"bytes,3,opt,name=tx_message_hash,json=txMessageHash,proto3" json:"tx_message_hash,omitempty"`
+	TxHash        string                 `protobuf:"bytes,4,opt,name=tx_hash,json=txHash,proto3" json:"tx_hash,omitempty"`
+	SignedTx      string                 `protobuf:"bytes,5,opt,name=signed_tx,json=signedTx,proto3" json:"signed_tx,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -868,9 +854,23 @@ func (x *BuildAndSignTransactionResponse) GetMessage() string {
 	return ""
 }
 
-func (x *BuildAndSignTransactionResponse) GetSignature() string {
+func (x *BuildAndSignTransactionResponse) GetTxMessageHash() string {
 	if x != nil {
-		return x.Signature
+		return x.TxMessageHash
+	}
+	return ""
+}
+
+func (x *BuildAndSignTransactionResponse) GetTxHash() string {
+	if x != nil {
+		return x.TxHash
+	}
+	return ""
+}
+
+func (x *BuildAndSignTransactionResponse) GetSignedTx() string {
+	if x != nil {
+		return x.SignedTx
 	}
 	return ""
 }
@@ -954,7 +954,8 @@ func (x *TransactionMessage) GetTxBase64Body() string {
 type TransactionWithSign struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TxMessageHash string                 `protobuf:"bytes,1,opt,name=tx_message_hash,json=txMessageHash,proto3" json:"tx_message_hash,omitempty"`
-	Signature     string                 `protobuf:"bytes,2,opt,name=signature,proto3" json:"signature,omitempty"`
+	TxHash        string                 `protobuf:"bytes,2,opt,name=tx_hash,json=txHash,proto3" json:"tx_hash,omitempty"`
+	SignedTx      string                 `protobuf:"bytes,3,opt,name=signed_tx,json=signedTx,proto3" json:"signed_tx,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -996,9 +997,16 @@ func (x *TransactionWithSign) GetTxMessageHash() string {
 	return ""
 }
 
-func (x *TransactionWithSign) GetSignature() string {
+func (x *TransactionWithSign) GetTxHash() string {
 	if x != nil {
-		return x.Signature
+		return x.TxHash
+	}
+	return ""
+}
+
+func (x *TransactionWithSign) GetSignedTx() string {
+	if x != nil {
+		return x.SignedTx
 	}
 	return ""
 }
@@ -1162,14 +1170,13 @@ const file_protobuf_wallet_proto_rawDesc = "" +
 	"\x0fExportPublicKey\x12\x1d\n" +
 	"\n" +
 	"public_key\x18\x01 \x01(\tR\tpublicKey\x12.\n" +
-	"\x13compress_public_key\x18\x02 \x01(\tR\x11compressPublicKey\"\xbe\x01\n" +
+	"\x13compress_public_key\x18\x02 \x01(\tR\x11compressPublicKey\"\xa1\x01\n" +
 	"&CreateKeyPairAndExportPublicKeyRequest\x12%\n" +
 	"\x0econsumer_token\x18\x01 \x01(\tR\rconsumerToken\x12\x1d\n" +
 	"\n" +
 	"chain_name\x18\x02 \x01(\tR\tchainName\x12\x18\n" +
-	"\anetwork\x18\x03 \x01(\tR\anetwork\x12\x1b\n" +
-	"\tsign_type\x18\x04 \x01(\tR\bsignType\x12\x17\n" +
-	"\akey_num\x18\x05 \x01(\x04R\x06keyNum\"\xbc\x01\n" +
+	"\anetwork\x18\x03 \x01(\tR\anetwork\x12\x17\n" +
+	"\akey_num\x18\x04 \x01(\x04R\x06keyNum\"\xbc\x01\n" +
 	"'CreateKeyPairAndExportPublicKeyResponse\x12.\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x1a.theweb3.wallet.ReturnCodeR\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12G\n" +
@@ -1178,14 +1185,13 @@ const file_protobuf_wallet_proto_rawDesc = "" +
 	"\n" +
 	"public_key\x18\x01 \x01(\tR\tpublicKey\x12.\n" +
 	"\x13compress_public_key\x18\x02 \x01(\tR\x11compressPublicKey\x12\x18\n" +
-	"\aaddress\x18\x03 \x01(\tR\aaddress\"\xba\x01\n" +
+	"\aaddress\x18\x03 \x01(\tR\aaddress\"\x9d\x01\n" +
 	"\"CreateKeyPairsWithAddressesRequest\x12%\n" +
 	"\x0econsumer_token\x18\x01 \x01(\tR\rconsumerToken\x12\x1d\n" +
 	"\n" +
 	"chain_name\x18\x02 \x01(\tR\tchainName\x12\x18\n" +
-	"\anetwork\x18\x03 \x01(\tR\anetwork\x12\x1b\n" +
-	"\tsign_type\x18\x04 \x01(\tR\bsignType\x12\x17\n" +
-	"\akey_num\x18\x05 \x01(\x04R\x06keyNum\"\xcd\x01\n" +
+	"\anetwork\x18\x03 \x01(\tR\anetwork\x12\x17\n" +
+	"\akey_num\x18\x04 \x01(\x04R\x06keyNum\"\xcd\x01\n" +
 	"#CreateKeyPairsWithAddressesResponse\x12.\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x1a.theweb3.wallet.ReturnCodeR\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\\\n" +
@@ -1201,21 +1207,24 @@ const file_protobuf_wallet_proto_rawDesc = "" +
 	"\x0ftx_message_hash\x18\x06 \x01(\tR\rtxMessageHash\x12&\n" +
 	"\x0fwallet_key_hash\x18\a \x01(\tR\rwalletKeyHash\x12\"\n" +
 	"\rrisk_key_hash\x18\b \x01(\tR\vriskKeyHash\x12$\n" +
-	"\x0etx_base64_body\x18\t \x01(\tR\ftxBase64Body\"\x89\x01\n" +
+	"\x0etx_base64_body\x18\t \x01(\tR\ftxBase64Body\"\xc9\x01\n" +
 	"\x1fBuildAndSignTransactionResponse\x12.\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x1a.theweb3.wallet.ReturnCodeR\x04code\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\x12\x1c\n" +
-	"\tsignature\x18\x03 \x01(\tR\tsignature\"\xc2\x01\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12&\n" +
+	"\x0ftx_message_hash\x18\x03 \x01(\tR\rtxMessageHash\x12\x17\n" +
+	"\atx_hash\x18\x04 \x01(\tR\x06txHash\x12\x1b\n" +
+	"\tsigned_tx\x18\x05 \x01(\tR\bsignedTx\"\xc2\x01\n" +
 	"\x12TransactionMessage\x12\x1d\n" +
 	"\n" +
 	"public_key\x18\x01 \x01(\tR\tpublicKey\x12\x1b\n" +
 	"\tsign_type\x18\x02 \x01(\tR\bsignType\x12&\n" +
 	"\x0fwallet_key_hash\x18\x03 \x01(\tR\rwalletKeyHash\x12\"\n" +
 	"\rrisk_key_hash\x18\x04 \x01(\tR\vriskKeyHash\x12$\n" +
-	"\x0etx_base64_body\x18\x05 \x01(\tR\ftxBase64Body\"[\n" +
+	"\x0etx_base64_body\x18\x05 \x01(\tR\ftxBase64Body\"s\n" +
 	"\x13TransactionWithSign\x12&\n" +
-	"\x0ftx_message_hash\x18\x01 \x01(\tR\rtxMessageHash\x12\x1c\n" +
-	"\tsignature\x18\x02 \x01(\tR\tsignature\"\xc0\x01\n" +
+	"\x0ftx_message_hash\x18\x01 \x01(\tR\rtxMessageHash\x12\x17\n" +
+	"\atx_hash\x18\x02 \x01(\tR\x06txHash\x12\x1b\n" +
+	"\tsigned_tx\x18\x03 \x01(\tR\bsignedTx\"\xc0\x01\n" +
 	"#BuildAndSignBatchTransactionRequest\x12%\n" +
 	"\x0econsumer_token\x18\x01 \x01(\tR\rconsumerToken\x12\x1d\n" +
 	"\n" +

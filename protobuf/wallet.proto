@@ -62,7 +62,8 @@ message CreateKeyPairsWithAddressesRequest {
   string consumer_token = 1;
   string chain_name = 2;
   string network = 3;
-  uint64 key_num  = 4;
+  string address_format = 4;
+  uint64 key_num  = 5;
 }
 
 message CreateKeyPairsWithAddressesResponse{
@@ -71,17 +72,14 @@ message CreateKeyPairsWithAddressesResponse{
   repeated ExportPublicKeyWithAddress public_key_addresses = 3;
 }
 
-
 message BuildAndSignTransactionRequest {
   string consumer_token = 1;
   string chain_name = 2;
   string network = 3;
-  string sign_type = 4;
-  string public_key = 5;
-  string tx_message_hash = 6;
-  string wallet_key_hash = 7;
-  string risk_key_hash = 8;
-  string tx_base64_body = 9;
+  string public_key = 4;
+  string wallet_key_hash = 5;
+  string risk_key_hash = 6;
+  string tx_base64_body = 7;
 }
 
 message BuildAndSignTransactionResponse {
@@ -94,10 +92,9 @@ message BuildAndSignTransactionResponse {
 
 message TransactionMessage {
   string public_key = 1;
-  string sign_type = 2;
-  string wallet_key_hash = 3;
-  string risk_key_hash = 4;
-  string tx_base64_body = 5;
+  string wallet_key_hash = 2;
+  string risk_key_hash = 3;
+  string tx_base64_body = 4;
 }
 
 message TransactionWithSign {

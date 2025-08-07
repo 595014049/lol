@@ -28,6 +28,7 @@ go.work.sum
 .env
 .idea
 signature
+data
 
 # Editor/IDE
 # .idea/

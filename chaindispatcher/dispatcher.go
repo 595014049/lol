@@ -2,6 +2,9 @@ package chaindispatcher
 
 import (
 	"context"
+	"encoding/base64"
+	"github.com/ethereum/go-ethereum/crypto"
+	"github.com/status-im/keycard-go/hexutils"
 	"runtime/debug"
 	"strings"
 
@@ -21,7 +24,11 @@ import (
 	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"
 )
 
-const AccessToken = "DappLinkTheWeb3202402290001"
+const (
+	AccessToken string = "DappLinkTheWeb3202402290001"
+	WalletKey   string = "DappLinkWalletServicesRiskKeyxxxxxxxKey"
+	RisKKey     string = "DappLinkWalletServicesRiskKeyxxxxxxxKey"
+)
 
 type CommonRequest interface {
 	GetConsumerToken() string
@@ -168,6 +175,29 @@ func (d *ChainDispatcher) BuildAndSignTransaction(ctx context.Context, request *
 		return &wallet.BuildAndSignTransactionResponse{
 			Code:    resp.Code,
 			Message: resp.Message,
+		}, nil
+	}
+	txReqJsonByte, err := base64.StdEncoding.DecodeString(request.TxBase64Body)
+	if err != nil {
+		return &wallet.BuildAndSignTransactionResponse{
+			Code:    wallet.ReturnCode_ERROR,
+			Message: "decode base64 string fail",
+		}, nil
+	}
+	RiskKeyHash := crypto.Keccak256(append(txReqJsonByte, []byte(RisKKey)...))
+	RistKeyHashStr := hexutils.BytesToHex(RiskKeyHash).String()
+	if RistKeyHashStr != request.RiskKeyHash {
+		return &wallet.BuildAndSignTransactionResponse{
+			Code:    wallet.ReturnCode_ERROR,
+			Message: "riskKey hash check Fail",
+		}, nil
+	}
+	WalletKeyHash := crypto.Keccak256(append(txReqJsonByte, []byte(WalletKey)...))
+	WalletKeyHashStr := hexutils.BytesToHex(WalletKeyHash).String()
+	if WalletKeyHashStr != request.WalletKeyHash {
+		return &wallet.BuildAndSignTransactionResponse{
+			Code:    wallet.ReturnCode_ERROR,
+			Message: "wallet key hash Check Fail",
 		}, nil
 	}
 	return d.registry[request.ChainName].BuildAndSignTransaction(ctx, request)

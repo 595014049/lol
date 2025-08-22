@@ -6,7 +6,7 @@ import (
 
 	"github.com/ethereum/go-ethereum/log"
 
-	"github.com/dapplink-labs/wallet-sign-go/common/opio"
+	"github.com/the-web3/wallet-sign-s6/common/opio"
 )
 
 func main() {

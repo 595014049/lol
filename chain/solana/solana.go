@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"github.com/pkg/errors"
 	"math"
 	"strconv"
 
@@ -157,6 +158,27 @@ func (c ChainAdaptor) CreateKeyPairsWithAddresses(ctx context.Context, req *wall
 	resp.Code = wallet.ReturnCode_SUCCESS
 	resp.Message = "create keys success"
 	resp.PublicKeyAddresses = retKeyList
+	return resp, nil
+}
+
+func (c ChainAdaptor) SignTransactionMessage(ctx context.Context, req *wallet.SignTransactionMessageRequest) (*wallet.SignTransactionMessageResponse, error) {
+	resp := &wallet.SignTransactionMessageResponse{
+		Code: wallet.ReturnCode_ERROR,
+	}
+
+	privKey, isOk := c.db.GetPrivKey(req.PublicKey)
+	if !isOk {
+		return nil, errors.New("get private key by public key fail")
+	}
+
+	signature, err := c.signer.SignMessage(privKey, req.MessageHash)
+	if err != nil {
+		log.Error("sign message fail", "err", err)
+		return nil, err
+	}
+	resp.Message = "sign tx message success"
+	resp.Signature = signature
+	resp.Code = wallet.ReturnCode_SUCCESS
 	return resp, nil
 }
 

@@ -26,12 +26,14 @@ const ChainName = "Ethereum"
 type ChainAdaptor struct {
 	db        *leveldb.Keys
 	HsmClient *hsm.HsmClient
+	signer    ssm.Signer
 }
 
 func NewChainAdaptor(conf *config.Config, db *leveldb.Keys, hsmCli *hsm.HsmClient) (chain.IChainAdaptor, error) {
 	return &ChainAdaptor{
 		db:        db,
 		HsmClient: hsmCli,
+		signer:    &ssm.ECDSASigner{},
 	}, nil
 }
 
@@ -81,8 +83,6 @@ func (c ChainAdaptor) GetChainSchema(ctx context.Context, req *wallet.ChainSchem
 }
 
 func (c ChainAdaptor) CreateKeyPairsExportPublicKeyList(ctx context.Context, req *wallet.CreateKeyPairAndExportPublicKeyRequest) (*wallet.CreateKeyPairAndExportPublicKeyResponse, error) {
-	var signer ssm.Signer
-	signer = &ssm.ECDSASigner{}
 	resp := &wallet.CreateKeyPairAndExportPublicKeyResponse{
 		Code: wallet.ReturnCode_ERROR,
 	}
@@ -95,7 +95,7 @@ func (c ChainAdaptor) CreateKeyPairsExportPublicKeyList(ctx context.Context, req
 	var retKeyList []*wallet.ExportPublicKey
 
 	for counter := 0; counter < int(req.KeyNum); counter++ {
-		priKeyStr, pubKeyStr, compressPubkeyStr, err := signer.CreateKeyPair()
+		priKeyStr, pubKeyStr, compressPubkeyStr, err := c.signer.CreateKeyPair()
 		if err != nil {
 			resp.Message = "create key pairs fail"
 			return resp, nil
@@ -123,9 +123,6 @@ func (c ChainAdaptor) CreateKeyPairsExportPublicKeyList(ctx context.Context, req
 }
 
 func (c ChainAdaptor) CreateKeyPairsWithAddresses(ctx context.Context, req *wallet.CreateKeyPairsWithAddressesRequest) (*wallet.CreateKeyPairsWithAddressesResponse, error) {
-	var signer ssm.Signer
-	signer = &ssm.ECDSASigner{}
-
 	resp := &wallet.CreateKeyPairsWithAddressesResponse{
 		Code: wallet.ReturnCode_ERROR,
 	}
@@ -136,7 +133,7 @@ func (c ChainAdaptor) CreateKeyPairsWithAddresses(ctx context.Context, req *wall
 	var keyList []leveldb.Key
 	var retKeyWithAddressList []*wallet.ExportPublicKeyWithAddress
 	for counter := 0; counter < int(req.KeyNum); counter++ {
-		priKeyStr, pubKeyStr, compressPubkeyStr, err := signer.CreateKeyPair()
+		priKeyStr, pubKeyStr, compressPubkeyStr, err := c.signer.CreateKeyPair()
 		if err != nil {
 			resp.Message = "create key pairs fail"
 			return resp, nil
@@ -165,10 +162,28 @@ func (c ChainAdaptor) CreateKeyPairsWithAddresses(ctx context.Context, req *wall
 	return resp, nil
 }
 
-func (c ChainAdaptor) BuildAndSignTransaction(ctx context.Context, req *wallet.BuildAndSignTransactionRequest) (*wallet.BuildAndSignTransactionResponse, error) {
-	var signer ssm.Signer
-	signer = &ssm.ECDSASigner{}
+func (c ChainAdaptor) SignTransactionMessage(ctx context.Context, req *wallet.SignTransactionMessageRequest) (*wallet.SignTransactionMessageResponse, error) {
+	resp := &wallet.SignTransactionMessageResponse{
+		Code: wallet.ReturnCode_ERROR,
+	}
 
+	privKey, isOk := c.db.GetPrivKey(req.PublicKey)
+	if !isOk {
+		return nil, errors.New("get private key by public key fail")
+	}
+
+	signature, err := c.signer.SignMessage(privKey, req.MessageHash)
+	if err != nil {
+		log.Error("sign message fail", "err", err)
+		return nil, err
+	}
+	resp.Message = "sign tx message success"
+	resp.Signature = signature
+	resp.Code = wallet.ReturnCode_SUCCESS
+	return resp, nil
+}
+
+func (c ChainAdaptor) BuildAndSignTransaction(ctx context.Context, req *wallet.BuildAndSignTransactionRequest) (*wallet.BuildAndSignTransactionResponse, error) {
 	resp := &wallet.BuildAndSignTransactionResponse{
 		Code: wallet.ReturnCode_ERROR,
 	}
@@ -192,7 +207,7 @@ func (c ChainAdaptor) BuildAndSignTransaction(ctx context.Context, req *wallet.B
 		return resp, nil
 	}
 
-	signature, err := signer.SignMessage(privKey, rawTx)
+	signature, err := c.signer.SignMessage(privKey, rawTx)
 	if err != nil {
 		log.Error("sign transaction fail", "err", err)
 		resp.Message = "sign transaction fail"

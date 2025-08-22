@@ -3,7 +3,6 @@ package chaindispatcher
 import (
 	"context"
 	"encoding/base64"
-	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/status-im/keycard-go/hexutils"
 	"runtime/debug"
 	"strings"
@@ -12,6 +11,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/ethereum/go-ethereum/log"
 
 	"github.com/the-web3/wallet-sign-s6/chain"
@@ -169,6 +169,17 @@ func (d *ChainDispatcher) CreateKeyPairsWithAddresses(ctx context.Context, reque
 	return d.registry[request.ChainName].CreateKeyPairsWithAddresses(ctx, request)
 }
 
+func (d *ChainDispatcher) SignTransactionMessage(ctx context.Context, request *wallet.SignTransactionMessageRequest) (*wallet.SignTransactionMessageResponse, error) {
+	resp := d.preHandler(request)
+	if resp != nil {
+		return &wallet.SignTransactionMessageResponse{
+			Code:    resp.Code,
+			Message: resp.Message,
+		}, nil
+	}
+	return d.registry[request.ChainName].SignTransactionMessage(ctx, request)
+}
+
 func (d *ChainDispatcher) BuildAndSignTransaction(ctx context.Context, request *wallet.BuildAndSignTransactionRequest) (*wallet.BuildAndSignTransactionResponse, error) {
 	resp := d.preHandler(request)
 	if resp != nil {
@@ -185,7 +196,7 @@ func (d *ChainDispatcher) BuildAndSignTransaction(ctx context.Context, request *
 		}, nil
 	}
 	RiskKeyHash := crypto.Keccak256(append(txReqJsonByte, []byte(RisKKey)...))
-	RistKeyHashStr := hexutils.BytesToHex(RiskKeyHash).String()
+	RistKeyHashStr := hexutils.BytesToHex(RiskKeyHash)
 	if RistKeyHashStr != request.RiskKeyHash {
 		return &wallet.BuildAndSignTransactionResponse{
 			Code:    wallet.ReturnCode_ERROR,
@@ -193,7 +204,7 @@ func (d *ChainDispatcher) BuildAndSignTransaction(ctx context.Context, request *
 		}, nil
 	}
 	WalletKeyHash := crypto.Keccak256(append(txReqJsonByte, []byte(WalletKey)...))
-	WalletKeyHashStr := hexutils.BytesToHex(WalletKeyHash).String()
+	WalletKeyHashStr := hexutils.BytesToHex(WalletKeyHash)
 	if WalletKeyHashStr != request.WalletKeyHash {
 		return &wallet.BuildAndSignTransactionResponse{
 			Code:    wallet.ReturnCode_ERROR,

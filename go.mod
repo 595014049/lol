@@ -2,8 +2,6 @@ module github.com/the-web3/wallet-sign-s6
 
 go 1.23.0
 
-toolchain go1.23.8
-
 require (
 	cloud.google.com/go/kms v1.22.0
 	github.com/btcsuite/btcd v0.24.2

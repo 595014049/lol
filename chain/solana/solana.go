@@ -12,17 +12,18 @@ import (
 	"github.com/cosmos/btcutil/base58"
 	"github.com/davecgh/go-spew/spew"
 	"github.com/ethereum/go-ethereum/log"
+
 	"github.com/gagliardetto/solana-go"
 	associatedtokenaccount "github.com/gagliardetto/solana-go/programs/associated-token-account"
 	"github.com/gagliardetto/solana-go/programs/system"
 	"github.com/gagliardetto/solana-go/programs/token"
 
-	"github.com/the-web3/wallet-sign-s6/chain"
-	"github.com/the-web3/wallet-sign-s6/config"
-	"github.com/the-web3/wallet-sign-s6/hsm"
-	"github.com/the-web3/wallet-sign-s6/leveldb"
-	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"
-	"github.com/the-web3/wallet-sign-s6/ssm"
+	"github.com/dapplink-baas/wallet-sign-server/chain"
+	"github.com/dapplink-baas/wallet-sign-server/config"
+	"github.com/dapplink-baas/wallet-sign-server/hsm"
+	"github.com/dapplink-baas/wallet-sign-server/leveldb"
+	"github.com/dapplink-baas/wallet-sign-server/protobuf/wallet"
+	"github.com/dapplink-baas/wallet-sign-server/ssm"
 )
 
 const ChainName = "Solana"
@@ -296,7 +297,7 @@ func (c ChainAdaptor) BuildAndSignTransaction(ctx context.Context, req *wallet.B
 		tx.Signatures = make([]solana.Signature, 1)
 	}
 	if len(txSignatures) != 64 {
-		resp.Message = "Invalid signature length"
+		resp.Message = "Invalid wallet-sign-server length"
 		return resp, nil
 	}
 	var solanaSig solana.Signature
@@ -304,7 +305,7 @@ func (c ChainAdaptor) BuildAndSignTransaction(ctx context.Context, req *wallet.B
 	tx.Signatures[0] = solanaSig
 	spew.Dump(tx)
 	if err := tx.VerifySignatures(); err != nil {
-		resp.Message = "Invalid signature"
+		resp.Message = "Invalid wallet-sign-server"
 		return resp, nil
 	}
 	serializedTx, err := tx.MarshalBinary()

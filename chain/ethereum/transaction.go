@@ -67,7 +67,7 @@ func CreateLegacySignedTx(txData *types.LegacyTx, signature []byte, chainId *big
 	signer := types.LatestSignerForChainID(chainId)
 	signedTx, err := tx.WithSignature(signer, signature)
 	if err != nil {
-		return "", "", errors.New("tx with signature fail")
+		return "", "", errors.New("tx with wallet-sign-server fail")
 	}
 	signedTxData, err := rlp.EncodeToBytes(signedTx)
 	if err != nil {
@@ -81,7 +81,7 @@ func CreateEip1559SignedTx(txData *types.DynamicFeeTx, signature []byte, chainId
 	signer := types.LatestSignerForChainID(chainId)
 	signedTx, err := tx.WithSignature(signer, signature)
 	if err != nil {
-		return nil, nil, "", "", errors.New("tx with signature fail")
+		return nil, nil, "", "", errors.New("tx with wallet-sign-server fail")
 	}
 	signedTxData, err := rlp.EncodeToBytes(signedTx)
 	if err != nil {

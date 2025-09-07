@@ -8,7 +8,7 @@ import (
 
 	"github.com/urfave/cli/v2"
 
-	"github.com/the-web3/wallet-sign-s6/common/opio"
+	"github.com/dapplink-baas/wallet-sign-server/common/opio"
 )
 
 type Lifecycle interface {

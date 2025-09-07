@@ -11,10 +11,10 @@ import (
 
 	"github.com/ethereum/go-ethereum/log"
 
-	"github.com/the-web3/wallet-sign-s6/chaindispatcher"
-	"github.com/the-web3/wallet-sign-s6/config"
-	"github.com/the-web3/wallet-sign-s6/hsm"
-	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"
+	"github.com/dapplink-baas/wallet-sign-server/chaindispatcher"
+	"github.com/dapplink-baas/wallet-sign-server/config"
+	"github.com/dapplink-baas/wallet-sign-server/hsm"
+	"github.com/dapplink-baas/wallet-sign-server/protobuf/wallet"
 )
 
 const MaxReceivedMessageSize = 1024 * 1024 * 30000

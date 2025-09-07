@@ -5,13 +5,13 @@ import (
 	"flag"
 	"fmt"
 
+	"github.com/ethereum/go-ethereum/log"
 	"github.com/urfave/cli/v2"
 
-	"github.com/ethereum/go-ethereum/log"
-	"github.com/the-web3/wallet-sign-s6/common/cliapp"
-	"github.com/the-web3/wallet-sign-s6/config"
-	flags2 "github.com/the-web3/wallet-sign-s6/flags"
-	"github.com/the-web3/wallet-sign-s6/services/rpc"
+	"github.com/dapplink-baas/wallet-sign-server/common/cliapp"
+	"github.com/dapplink-baas/wallet-sign-server/config"
+	flags2 "github.com/dapplink-baas/wallet-sign-server/flags"
+	"github.com/dapplink-baas/wallet-sign-server/services/rpc"
 )
 
 func runRpc(ctx *cli.Context, shutdown context.CancelCauseFunc) (cliapp.Lifecycle, error) {

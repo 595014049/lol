@@ -1,4 +1,4 @@
-module github.com/the-web3/wallet-sign-s6
+module github.com/dapplink-baas/wallet-sign-server
 
 go 1.23.0
 

@@ -6,23 +6,24 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+
+	"github.com/ethereum/go-ethereum/log"
+	"github.com/pkg/errors"
+
+	"github.com/btcsuite/btcd/btcec/v2"
+	"github.com/btcsuite/btcd/btcec/v2/schnorr"
+	"github.com/btcsuite/btcd/btcutil"
 	"github.com/btcsuite/btcd/chaincfg"
 	"github.com/btcsuite/btcd/chaincfg/chainhash"
 	"github.com/btcsuite/btcd/txscript"
 	"github.com/btcsuite/btcd/wire"
 
-	"github.com/btcsuite/btcd/btcec/v2"
-	"github.com/btcsuite/btcd/btcec/v2/schnorr"
-	"github.com/btcsuite/btcd/btcutil"
-	"github.com/ethereum/go-ethereum/log"
-	"github.com/pkg/errors"
-
-	"github.com/the-web3/wallet-sign-s6/chain"
-	"github.com/the-web3/wallet-sign-s6/config"
-	"github.com/the-web3/wallet-sign-s6/hsm"
-	"github.com/the-web3/wallet-sign-s6/leveldb"
-	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"
-	"github.com/the-web3/wallet-sign-s6/ssm"
+	"github.com/dapplink-baas/wallet-sign-server/chain"
+	"github.com/dapplink-baas/wallet-sign-server/config"
+	"github.com/dapplink-baas/wallet-sign-server/hsm"
+	"github.com/dapplink-baas/wallet-sign-server/leveldb"
+	"github.com/dapplink-baas/wallet-sign-server/protobuf/wallet"
+	"github.com/dapplink-baas/wallet-sign-server/ssm"
 )
 
 const ChainName = "Bitcoin"
@@ -359,7 +360,7 @@ func (c *ChainAdaptor) CalcSignHashes(Vins []*Vin, Vouts []*Vout) ([][]byte, []b
 		}
 		signHash, err := txscript.CalcSignatureHash(fromPkScript, txscript.SigHashAll, rawTx, i)
 		if err != nil {
-			log.Info("Calc signature hash error", "err", err)
+			log.Info("Calc wallet-sign-server hash error", "err", err)
 			return nil, nil, err
 		}
 		signHashes[i] = signHash

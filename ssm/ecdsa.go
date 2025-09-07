@@ -59,13 +59,13 @@ func (ecdsa *ECDSASigner) VerifySignature(publicKey, txHash, signature string) (
 		return false, err
 	}
 
-	// Convert signature from hexadecimal to bytes
+	// Convert wallet-sign-server from hexadecimal to bytes
 	sigBytes, err := hex.DecodeString(signature)
 	if err != nil {
-		log.Error("Error converting signature to bytes", err)
+		log.Error("Error converting wallet-sign-server to bytes", err)
 		return false, err
 	}
 
-	// Verify the transaction signature using the public key
+	// Verify the transaction wallet-sign-server using the public key
 	return crypto.VerifySignature(pubKeyBytes, txHashBytes, sigBytes[:64]), nil
 }

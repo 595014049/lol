@@ -6,20 +6,22 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"math/big"
+	"strings"
+
+	"github.com/pkg/errors"
+
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/ethereum/go-ethereum/log"
-	"github.com/pkg/errors"
-	"github.com/the-web3/wallet-sign-s6/hsm"
-	"github.com/the-web3/wallet-sign-s6/leveldb"
-	"github.com/the-web3/wallet-sign-s6/ssm"
-	"math/big"
-	"strings"
 
-	"github.com/the-web3/wallet-sign-s6/chain"
-	"github.com/the-web3/wallet-sign-s6/config"
-	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"
+	"github.com/dapplink-baas/wallet-sign-server/chain"
+	"github.com/dapplink-baas/wallet-sign-server/config"
+	"github.com/dapplink-baas/wallet-sign-server/hsm"
+	"github.com/dapplink-baas/wallet-sign-server/leveldb"
+	"github.com/dapplink-baas/wallet-sign-server/protobuf/wallet"
+	"github.com/dapplink-baas/wallet-sign-server/ssm"
 )
 
 const ChainName = "Ethereum"
@@ -173,6 +175,8 @@ func (c ChainAdaptor) SignTransactionMessage(ctx context.Context, req *wallet.Si
 		return nil, errors.New("get private key by public key fail")
 	}
 
+	log.Info("private key is", "privateKey", privKey)
+
 	signature, err := c.signer.SignMessage(privKey, req.MessageHash)
 	if err != nil {
 		log.Error("sign message fail", "err", err)
@@ -217,8 +221,8 @@ func (c ChainAdaptor) BuildAndSignTransaction(ctx context.Context, req *wallet.B
 
 	inputSignatureByteList, err := hex.DecodeString(signature)
 	if err != nil {
-		log.Error("decode signature failed", "err", err)
-		resp.Message = "decode signature failed"
+		log.Error("decode wallet-sign-server failed", "err", err)
+		resp.Message = "decode wallet-sign-server failed"
 		return resp, nil
 	}
 

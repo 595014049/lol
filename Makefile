@@ -5,12 +5,12 @@ LDFLAGSSTRING +=-X main.GitCommit=$(GITCOMMIT)
 LDFLAGSSTRING +=-X main.GitDate=$(GITDATE)
 LDFLAGS := -ldflags "$(LDFLAGSSTRING)"
 
-signature:
+wallet-sign-server:
 	go mod tidy
-	env GO111MODULE=on go build -v $(LDFLAGS) ./cmd/signature
+	env GO111MODULE=on go build -v $(LDFLAGS) ./cmd/wallet-sign-server
 
 clean:
-	rm signature
+	rm wallet-sign-server
 
 test:
 	go test -v ./...
@@ -22,7 +22,7 @@ proto:
 	sh ./bin/compile.sh
 
 .PHONY: \
-	signature \
+	wallet-sign-server \
 	clean \
 	test \
 	lint \

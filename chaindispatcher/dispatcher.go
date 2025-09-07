@@ -3,10 +3,10 @@ package chaindispatcher
 import (
 	"context"
 	"encoding/base64"
-	"github.com/status-im/keycard-go/hexutils"
 	"runtime/debug"
 	"strings"
 
+	"github.com/status-im/keycard-go/hexutils"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -14,14 +14,14 @@ import (
 	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/ethereum/go-ethereum/log"
 
-	"github.com/the-web3/wallet-sign-s6/chain"
-	"github.com/the-web3/wallet-sign-s6/chain/bitcoin"
-	"github.com/the-web3/wallet-sign-s6/chain/ethereum"
-	"github.com/the-web3/wallet-sign-s6/chain/solana"
-	"github.com/the-web3/wallet-sign-s6/config"
-	"github.com/the-web3/wallet-sign-s6/hsm"
-	"github.com/the-web3/wallet-sign-s6/leveldb"
-	"github.com/the-web3/wallet-sign-s6/protobuf/wallet"
+	"github.com/dapplink-baas/wallet-sign-server/chain"
+	"github.com/dapplink-baas/wallet-sign-server/chain/bitcoin"
+	"github.com/dapplink-baas/wallet-sign-server/chain/ethereum"
+	"github.com/dapplink-baas/wallet-sign-server/chain/solana"
+	"github.com/dapplink-baas/wallet-sign-server/config"
+	"github.com/dapplink-baas/wallet-sign-server/hsm"
+	"github.com/dapplink-baas/wallet-sign-server/leveldb"
+	"github.com/dapplink-baas/wallet-sign-server/protobuf/wallet"
 )
 
 const (

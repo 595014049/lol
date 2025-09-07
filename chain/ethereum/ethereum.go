@@ -15,6 +15,7 @@ import (
 	"github.com/the-web3/wallet-sign-s6/leveldb"
 	"github.com/the-web3/wallet-sign-s6/ssm"
 	"math/big"
+	"strings"
 
 	"github.com/the-web3/wallet-sign-s6/chain"
 	"github.com/the-web3/wallet-sign-s6/config"
@@ -266,6 +267,13 @@ func (c ChainAdaptor) buildDynamicFeeTx(base64Tx string) (*types.DynamicFeeTx, *
 	maxFeePerGas := new(big.Int)
 	amount := new(big.Int)
 
+	log.Info("Dynamic fee tx",
+		"ChainId", dynamicFeeTx.ChainId,
+		"MaxPriorityFeePerGas", dynamicFeeTx.MaxPriorityFeePerGas,
+		"MaxFeePerGas", dynamicFeeTx.MaxFeePerGas,
+		"Amount", dynamicFeeTx.Amount,
+	)
+
 	if _, ok := chainID.SetString(dynamicFeeTx.ChainId, 10); !ok {
 		return nil, nil, fmt.Errorf("invalid chain ID: %s", dynamicFeeTx.ChainId)
 	}
@@ -291,9 +299,11 @@ func (c ChainAdaptor) buildDynamicFeeTx(base64Tx string) (*types.DynamicFeeTx, *
 
 	// 5. Handle contract interaction vs direct transfer
 	if isEthTransfer(&dynamicFeeTx) {
+		log.Info("native token transfer")
 		finalToAddress = toAddress
 		finalAmount = amount
 	} else {
+		log.Info("erc20 token transfer")
 		contractAddress := common.HexToAddress(dynamicFeeTx.ContractAddress)
 		buildData = BuildErc20Data(toAddress, amount)
 		finalToAddress = contractAddress
@@ -317,42 +327,8 @@ func (c ChainAdaptor) buildDynamicFeeTx(base64Tx string) (*types.DynamicFeeTx, *
 }
 
 func isEthTransfer(tx *Eip1559DynamicFeeTx) bool {
-	if tx.ContractAddress == "" ||
-		tx.ContractAddress == "0x0000000000000000000000000000000000000000" ||
-		tx.ContractAddress == "0x00" {
+	if tx.ContractAddress == "" || strings.ToLower(tx.ContractAddress) == "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" {
 		return true
 	}
 	return false
 }
-
-/*
-{
-  "code": "SUCCESS",
-  "message": "create keys with address success",
-  "public_key_addresses": [
-    {
-      "public_key": "04bc07a90250df4be52d23310d34cde52d57f4d95f9826cedb594cf3ae002f285ab9708f3303ba526fb3bcb68896568922ef6673ea64e4c49ac57a9c784cfdb811",
-      "compress_public_key": "03bc07a90250df4be52d23310d34cde52d57f4d95f9826cedb594cf3ae002f285a",
-      "address": "0x360Ccc76AE5DA207d0960cF81f2589d9d4d5F26D"
-    },
-    {
-      "public_key": "042db546d77bf9427b9dd6b2ce1ce5343ab7c83aa70d73f3472a61b8abe972665d5b3aaf73c75555728547c7adbe3d069139b8d423a4ecf8d9d3f83e30088da05f",
-      "compress_public_key": "032db546d77bf9427b9dd6b2ce1ce5343ab7c83aa70d73f3472a61b8abe972665d",
-      "address": "0x86C79442fAEce848b194050Bb1dEDD0b8Cad7487"
-    }
-  ]
-}
-
-{
-    "chain_id": "11155111",
-    "nonce": 0,
-    "from_address": "0x360Ccc76AE5DA207d0960cF81f2589d9d4d5F26D",
-    "to_address": "0x45Bd8ea16cFEB0D937a2D98cBEb0300e3E689Fe7",
-    "gas_limit": 21000,
-    "gas": 2000000,
-    "max_fee_per_gas": "327993150328",
-    "max_priority_fee_per_gas": "32799315032",
-    "amount": "100000000000000000",
-    "contract_address": "0x00"
-}
-*/

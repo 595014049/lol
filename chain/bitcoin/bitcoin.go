@@ -317,6 +317,7 @@ func (c ChainAdaptor) BuildAndSignTransaction(ctx context.Context, req *wallet.B
 }
 
 func (c ChainAdaptor) BuildAndSignBatchTransaction(ctx context.Context, req *wallet.BuildAndSignBatchTransactionRequest) (*wallet.BuildAndSignBatchTransactionResponse, error) {
+	
 	panic("implement me")
 }
 
